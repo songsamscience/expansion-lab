@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="color-scheme" content="dark light">
-<meta name="version" content="2.0.1">
+<meta name="version" content="2.1">
 <meta name="description" content="펌프로 붙임딱지를 붙인 풍선을 불며 줄자로 거리를 재고, 풍선 모형으로 외부 은하가 멀어지는 까닭과 중심 없는 우주 팽창, 대폭발 이후 우주의 과거를 알아보는 중학교 과학 가상실험실">
 <meta property="og:title" content="송쌤과학 가상실험실 | 우주 팽창">
 <meta property="og:description" content="풍선을 불면 붙임딱지는 그대로인데 거리만 늘어난다 — 풍선 모형으로 우주가 팽창하고 있음을 설명해요">
@@ -356,6 +356,9 @@ g:focus{outline:none}
 .spill.tag rect{stroke:var(--st-tape);stroke-width:1.4}
 .spill.spk rect{fill:var(--st-tape);stroke:none}
 .spill.spk text{fill:var(--st-tape-ink)}
+.spoke.hot{stroke:var(--st-accent);opacity:1}
+.spill.hot rect{fill:var(--st-accent)}
+.spill.hot text{fill:var(--st-bg-0)}
 .spill.ref rect{stroke:var(--st-accent);stroke-width:1.6}
 .spill.mw rect{stroke:var(--st-gx-arm)}
 .spill.val rect{stroke:var(--st-text-2)}
@@ -866,9 +869,11 @@ html.demo-clean *{scrollbar-width:none}
 .s3d-label.b3-dim{font-size:15px;font-weight:700;font-variant-numeric:tabular-nums;color:var(--st-text-1)}
 .s3d-label.b3-tag{font-size:13px;font-weight:800;padding:3px 9px;border-radius:var(--r-full);background:var(--st-chip-bg);border:1.5px solid var(--st-tape);color:var(--st-text-1);text-shadow:none;font-variant-numeric:tabular-nums}
 .s3d-label.b3-spk{font-size:13px;font-weight:800;padding:3px 8px;border-radius:var(--r-full);background:var(--st-tape);color:var(--st-tape-ink);text-shadow:none;font-variant-numeric:tabular-nums;box-shadow:0 1px 3px hsl(0 0% 0% / .4)}
+.s3d-label.b3-spk.hot{background:var(--st-accent);color:var(--st-bg-0)}
 .s3d-label.b3-ghost{font-size:12px;font-weight:700;padding:2px 8px;border-radius:var(--r-full);background:var(--st-chip-bg);border:1px dashed var(--st-ghost);color:var(--st-ghost);text-shadow:none;font-variant-numeric:tabular-nums}
 .s3d-label.b3-gn{font-size:12px;font-weight:800;color:var(--st-ghost);padding:0}
 .b3-legend{position:absolute;left:14px;top:12px;z-index:2;display:grid;gap:8px;pointer-events:none;color:var(--st-text-1);font-family:var(--font-ui)}
+.b3-legend.low{top:auto;bottom:12px}
 .b3-lg{display:grid;grid-template-columns:24px auto;gap:8px;align-items:start}
 .b3-lg p{margin:0;display:grid;line-height:1.45}
 .b3-lg b{font-size:13px;font-weight:800}
@@ -876,10 +881,113 @@ html.demo-clean *{scrollbar-width:none}
 .b3-lg .nb{width:20px;height:20px;margin:0 2px;font-size:11px}
 .lg-i{display:block;width:22px;height:10px;margin:4px 1px 0;border-radius:2px}
 .lg-i.tape{background:repeating-linear-gradient(90deg,transparent 0 4.4px,var(--st-tape-ink) 4.4px 5.6px) 0 0/100% 55% no-repeat,var(--st-tape)}
+.lg-i.line{height:0;margin-top:9px;border-radius:0;border-top:2.4px dashed var(--st-tape)}
 .lg-i.ghost{width:18px;height:18px;margin:0 3px;border-radius:50%;border:1.4px dashed var(--st-ghost)}
 .lg-i.grid{height:16px;margin-top:1px;border-radius:0;background:linear-gradient(var(--st-grid),var(--st-grid)) 0 4px/100% 1.6px no-repeat,linear-gradient(var(--st-grid),var(--st-grid)) 0 11px/100% 1.6px no-repeat,linear-gradient(var(--st-grid),var(--st-grid)) 6px 0/1.6px 100% no-repeat,linear-gradient(var(--st-grid),var(--st-grid)) 15px 0/1.6px 100% no-repeat}
 .stage-3d.narrow .b3-legend{display:none}
 html.demo-clean .s3d-hint{display:none}
+/* 단원 도장 카드(unitnav.js)가 아래쪽 단추를 가리지 않게 올린다: 넓은 화면은 무대의 ‘처음 시점’ 위, 좁은 화면은 놀이 단추 줄 위 */
+:root{--unav-card-b:124px}
+@media (max-width:860px){:root{--unav-card-b:82px}}
+@media (max-width:600px){:root{--unav-card-b:142px}}
+@media (max-width:600px) and (max-height:700px){:root{--unav-card-b:262px}}      /* 짧은 화면: 놀이 카드의 ‘풍선 실험으로’도 덮지 않게 풍선 위로 */
+
+/* ── 예상하고 부풀리기(v2.1): 풍선 실험 화면 안의 놀이. 색·모서리·단추는 실험실 토큰과 부품을 그대로 쓴다 ── */
+.play-btn{margin-left:auto;border-color:var(--accent);background:var(--accent-soft);font-weight:800}
+.play-btn svg.ic{color:var(--accent)}
+.play-k{display:flex;align-items:center;gap:10px;font:700 14px/1.3 var(--font-ui);color:var(--text-2)}
+.play-k .linkbtn{margin-left:auto;font-size:13px}
+.play-dots{display:inline-flex;gap:6px}
+.play-dots i{width:10px;height:10px;border:1.5px solid var(--line-2);border-radius:50%}
+.play-dots i.on{border-color:var(--accent);background:var(--accent)}
+.play-dots i.ok{border-color:var(--ok);background:var(--ok)}
+.play-q{margin:12px 0 0;font:600 18px/1.6 var(--font-ui);letter-spacing:-.01em;color:var(--text-1);word-break:keep-all}
+.play-q b{font-weight:800}
+.play-q:focus{outline:none}                                              /* 누르는 것이 아니라 읽는 차례를 옮기려고 초점을 둔 제목 */
+.play-opts{margin-top:14px;gap:8px}
+.play-opts .opt{min-height:56px;font-size:16px;font-weight:600}
+.play-opts .opt small{margin-left:6px;font-size:14px;font-weight:500;color:var(--text-2);font-variant-numeric:tabular-nums}
+.play-opts .on svg.ic{width:16px;height:16px;stroke-width:2.8;opacity:0}
+.play-opts .opt[aria-pressed="true"]{border-color:var(--accent);background:var(--accent-soft);box-shadow:inset 0 0 0 1px var(--accent);font-weight:800}
+.play-opts .opt[aria-pressed="true"] .on{border-color:var(--accent);background:var(--accent);color:var(--on-accent)}
+.play-opts .opt[aria-pressed="true"] .on svg.ic{opacity:1}
+.play .help{font-size:14px;word-break:keep-all}
+.play-mine{margin:14px 0 0;display:flex;align-items:baseline;gap:10px;font-size:16px;color:var(--text-1)}
+.play-mine>span{font-size:14px;font-weight:600;color:var(--text-2)}
+.play-mine b{font-weight:800}
+.play-gauge{height:16px;margin-top:16px;overflow:hidden;border:1px solid var(--line-2);border-radius:var(--r-full);background:var(--surface-0)}
+.play-gauge i{display:block;width:0;height:100%;background:var(--accent)}
+.play-gv{margin:10px 0 0;display:flex;align-items:baseline;gap:8px;font-size:15px;color:var(--text-2)}
+.play-gv b{font:800 30px/1.1 var(--font-ui);color:var(--text-1);min-width:2.6ch;text-align:right}
+.play-cmp{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:12px}
+.play-cmp>div{display:flex;flex-direction:column;justify-content:space-between;padding:10px 12px;border:1.5px solid var(--line-2);border-radius:var(--r-2);background:var(--surface-0)}
+.play-cmp .k{display:block;margin-bottom:4px;font:600 13px/1.4 var(--font-ui);color:var(--text-2)}
+.play-cmp b{font:800 17px/1.4 var(--font-ui);word-break:keep-all}
+.play-cmp .ok{border-color:var(--ok);background:var(--ok-soft)}
+.play-cmp .no{border-style:dashed;border-color:var(--warn);background:var(--warn-soft)}
+.play-why{margin:12px 0 0;display:flex;gap:8px;font-size:15px;line-height:1.65;font-weight:600;word-break:keep-all}
+.play-why svg.ic{flex:none;margin-top:3px;color:var(--warn)}
+.play-bars{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:10px}
+.pb-t{display:flex;align-items:baseline;gap:10px;font-size:15px;color:var(--text-2);font-variant-numeric:tabular-nums}
+.pb-t b{font-weight:800;color:var(--text-1)}
+.pb-t .pb-d{margin-left:auto}
+.pb{display:flex;gap:2px;height:12px;margin-top:5px}
+.pb i{height:100%;border-radius:3px}
+.pb i,.play-lg i{background:color-mix(in oklab,var(--text-2) 55%,var(--surface-1))}
+.pb i.g,.play-lg i.g{background:var(--accent)}
+.pb i.g{transform-origin:left;animation:pbGrow .7s var(--ease-out) both}
+@keyframes pbGrow{from{transform:scaleX(0)}}
+.play-bars .best .pb-d{padding:2px 8px;border-radius:var(--r-full);background:var(--accent);color:var(--on-accent)}
+.play-lg{margin:10px 0 0;display:flex;align-items:center;gap:6px;font-size:13px;color:var(--text-2)}
+.play-lg i{width:12px;height:10px;border-radius:3px}
+.play-lg i.g{margin-left:10px}
+.play-refs{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:6px}
+.play-refs li{display:flex;flex-wrap:wrap;align-items:center;gap:2px 12px;padding:8px 12px;border-radius:var(--r-2);background:var(--surface-2);font-size:15px;color:var(--text-2);font-variant-numeric:tabular-nums}
+.play-refs .pr-k{flex-basis:100%;font-weight:700;color:var(--text-1)}
+.play-refs .pr-v{white-space:nowrap}
+.play-refs b{font-weight:800;color:var(--text-1)}
+.play-refs .pr-r{margin-left:auto;font-weight:800;color:var(--accent-strong)}
+.play-refrow{margin:14px 0 0}
+.play-refrow .chip{height:38px;min-width:52px;font-size:16px}
+.play-refrow .chip::before{inset:-4px -1px}
+.play-end{margin:12px 0 0;padding:14px 16px;border-radius:var(--r-2);background:var(--accent-soft);font-size:16px;line-height:1.75;font-weight:600;word-break:keep-all}
+.play-sum{margin:16px 0 0;font-size:15px;color:var(--text-2)}
+.play-sum b{margin-left:6px;font:800 26px/1 var(--font-ui);color:var(--text-1)}
+.play-list{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:8px;font-size:15px}
+.play-list li{display:flex;align-items:center;gap:10px}
+.play-list b{margin-left:auto;font-weight:700;color:var(--text-2)}
+.play-list .ok .pk{border-color:var(--ok);background:var(--ok-soft);color:var(--ok)}
+.play-list .re .pk{border-color:var(--accent);background:var(--accent-soft);color:var(--accent)}
+.lab-predict .panel-foot{flex-wrap:nowrap;padding:10px}
+.lab-predict .panel-foot .btn{min-height:48px;font-size:15px}
+.lab-predict .panel-foot .btn.primary{flex:1}
+#airBtn{touch-action:manipulation;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+.play-how{display:none}
+/* 좁은 무대: 시점 단추를 빼서 풍선을 크게, ‘끌어서 돌려 보기’는 풍선이 작을 때(예상 고르기)만 빈 왼쪽 위에 */
+.lab-predict .stage-3d.narrow .s3d-chips{display:none}
+.lab-predict .stage-3d.narrow .s3d-hint{left:10px;top:10px;bottom:auto;transform:none}
+.lab-predict:not([data-ph="guess"]) .stage-3d.narrow .s3d-hint{display:none}
+.play-glow{position:absolute;z-index:3;border:3px solid var(--st-accent);border-radius:50%;box-shadow:0 0 30px var(--st-accent),inset 0 0 30px var(--st-accent);pointer-events:none;opacity:0}
+.play-glow.go{animation:playGlow 1.1s var(--ease-out)}
+@keyframes playGlow{0%{opacity:0;transform:translate(-50%,-50%) scale(.97)}18%{opacity:.95;transform:translate(-50%,-50%) scale(1)}100%{opacity:0;transform:translate(-50%,-50%) scale(1.24)}}
+@keyframes playGlowStill{0%,55%{opacity:.7;transform:translate(-50%,-50%)}100%{opacity:0;transform:translate(-50%,-50%)}}
+@media (prefers-reduced-motion:reduce){.play-glow.go{animation:playGlowStill 1.1s linear}.pb i.g{animation:none}}
+@media (max-width:600px){
+  .play-btn svg.ic{display:none}
+  .play-how{display:block;margin:10px 0 0}
+  .lab-bench .lab-head h1{flex:1 1 0;min-width:0}
+  .lab-predict .goal,.lab-predict .status,.play-grip{display:none}
+}
+/* 좁은 화면에서는 놀이 단추 줄(부풀려 보기·공기 넣기·다음 문제)이 늘 화면 아래에 붙어 있게: .panel의 overflow:hidden이 sticky를 막는다 */
+@media (max-width:860px){.lab-predict .bench-head .seg button{min-width:44px}.lab-predict .panel{overflow:visible}.lab-predict .panel-foot{border-radius:0 0 calc(var(--r-3) - 1px) calc(var(--r-3) - 1px)}}
+@media (max-width:600px){.lab-predict .panel-foot{border-radius:0}}
+/* 가로로 눕힌 휴대폰: 풍선과 문제를 나란히 놓고 풍선은 자리를 지킨다 */
+@media (min-width:601px) and (max-width:860px) and (max-height:520px){
+  .lab-predict .lab-grid{grid-template-columns:minmax(0,1.1fr) minmax(300px,1fr);align-items:start}
+  .lab-predict .bench{position:sticky;top:0}
+  .lab-predict .stage,.lab-predict .stage.is-3d{aspect-ratio:auto;height:calc(100dvh - 62px);min-height:230px;max-height:none}
+  .lab-predict .status{display:none}
+}
 .unit-nav{display:flex;align-items:center;flex:none}
 /* 풍선 실험 도구줄: 줄이 바뀌지 않게, 도구줄 폭이 좁아지는 순서대로 글자를 접고 아이콘만 남긴다(단추 이름은 title·aria-label) */
 .lab-bench .bench-head{container:bh/inline-size}
@@ -5926,20 +6034,25 @@ void main() {
   global.Stage3D = Stage3D;
 })(window);
 
-/* unitnav.js — 8단원 「별과 우주」 실험실 사이 이동 메뉴 (다섯 실험실 공용, 스타일 포함)
-   UnitNav.mount(자리, { current: 'parallax' | 'brightness' | 'color' | 'galaxy' | 'expansion' })
-   - 머리줄의 단추 하나 → 실험 5개 + 실험 모음 목록. 다른 실험은 새 창으로 연다(쓰던 답안·기록을 잃지 않게).
-   - 색은 실험실 토큰(--surface-1·--line-2·--text-1 …)을 그대로 쓰고, 없으면 --unav-*로 덮어쓴다. */
+/* unitnav.js v2 — 8단원 「별과 우주」 실험실 사이 이동 메뉴 + 탐험 여권(도장) (여섯 실험실 공용, 스타일 포함)
+   UnitNav.mount(자리, { current: 'parallax' | 'brightness' | 'color' | 'galaxy' | 'expansion' | 'lux' })
+   - 머리줄의 단추 하나 → 실험 6개 + 실험 모음 목록. 다른 실험은 새 창으로 연다(쓰던 답안·기록을 잃지 않게).
+   - 색은 실험실 토큰(--surface-1·--line-2·--text-1 …)을 그대로 쓰고, 없으면 --unav-*로 덮어쓴다.
+   UnitNav.stamp('parallax')  도장 미션을 끝냈을 때 한 번 부른다. 처음 받는 도장이면 축하 카드를 띄우고 true를 돌려준다.
+   UnitNav.stamps()           { 실험 id: '2026-12-25' }  ·  UnitNav.clearStamps() 모두 지우기
+   - 도장은 이 기기의 브라우저에만 남는다(localStorage 'ssv-u8-stamps' — 이름·학번은 담지 않음). 같은 주소(songsamscience.github.io)의 실험실끼리 함께 쓴다. */
 (function (global) {
   'use strict';
   const BASE = 'https://songsamscience.github.io/';
   const LABS = [
-    { id: 'parallax', name: '연주 시차', sub: '시차로 별까지의 거리 알아내기', url: BASE + 'parallax-lab/' },
-    { id: 'brightness', name: '별의 밝기', sub: '거리에 따른 밝기 · 겉보기 등급과 절대 등급', url: BASE + 'star-brightness-lab/' },
-    { id: 'color', name: '별의 색', sub: '별의 색과 표면 온도', url: BASE + 'star-color-lab/' },
-    { id: 'galaxy', name: '우리 은하', sub: '우리 은하의 모양과 성단 · 성운', url: BASE + 'milky-way-lab/' },
-    { id: 'expansion', name: '우주 팽창', sub: '풍선 모형으로 보는 팽창하는 우주', url: BASE + 'expansion-lab/' }
+    { id: 'parallax', name: '연주 시차', sub: '시차로 별까지의 거리 알아내기', mission: '「시차 사냥」 끝내기', url: BASE + 'parallax-lab/' },
+    { id: 'brightness', name: '별의 밝기', sub: '거리에 따른 밝기 · 겉보기 등급과 절대 등급', mission: '「별빛 카드 대결」 끝내기', url: BASE + 'star-brightness-lab/' },
+    { id: 'color', name: '별의 색', sub: '별의 색과 표면 온도', mission: '「별빛 온도 맞추기」 끝내기', url: BASE + 'star-color-lab/' },
+    { id: 'galaxy', name: '우리 은하', sub: '우리 은하의 모양과 성단 · 성운', mission: '「내 생일 밤하늘 카드」 만들기', url: BASE + 'milky-way-lab/' },
+    { id: 'expansion', name: '우주 팽창', sub: '풍선 모형으로 보는 팽창하는 우주', mission: '「예상하고 부풀리기」 끝내기', url: BASE + 'expansion-lab/' },
+    { id: 'lux', name: '조도계', sub: '카메라로 빛의 밝기 재기', mission: '세 거리 이상에서 밝기 재기', url: BASE + 'lux-meter/' }
   ];
+  const KEY = 'ssv-u8-stamps';
   const HUB = BASE + 'Stars-and-Universe-Experiments-Collection/';
   const CSS = `
 .unav{position:relative;display:inline-flex}
@@ -5968,32 +6081,86 @@ void main() {
 .unav-now{font-size:12px;font-weight:600;color:var(--unav-fg2,var(--text-2,#b3bfd0))}
 .unav-sep{height:1px;margin:6px 8px;background:var(--unav-line,var(--line-1,rgba(150,180,255,.16)))}
 .unav-hub .unav-n{border-style:dashed}
+.unav-n.is-st{position:relative;border-color:var(--unav-stamp,#e8a72c);color:var(--unav-stamp,#e8a72c);transform:rotate(-8deg)}
+.unav-n.is-st::after{content:"";position:absolute;inset:2px;border-radius:50%;border:1px solid currentColor;opacity:.55}
+.unav-item[aria-current="page"] .unav-n.is-st{background:transparent;color:var(--unav-stamp,#e8a72c);border-color:var(--unav-stamp,#e8a72c)}
+.unav-n.is-st svg{width:14px;height:14px;fill:currentColor;stroke:none;color:inherit}
+.unav-head .unav-cnt{margin-left:auto;font-variant-numeric:tabular-nums;color:var(--unav-fg2,var(--text-2,#b3bfd0))}
+.unav-foot{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:2px 10px 6px;font-size:12px;line-height:1.4;color:var(--unav-fg2,var(--text-3,#8d9bb0))}
+.unav-clr{position:relative;border:0;background:none;padding:4px 2px;font:600 12px/1.3 var(--font-ui,inherit);color:var(--unav-fg2,var(--text-2,#b3bfd0));text-decoration:underline;text-underline-offset:3px;white-space:nowrap;cursor:pointer}
+.unav-clr::before{content:"";position:absolute;inset:-9px -6px}
+.unav-clr:focus-visible,.unav-card a:focus-visible,.unav-card button:focus-visible{outline:2px solid var(--focus,#9be7d9);outline-offset:2px}
+.unav-card{position:fixed;z-index:95;left:50%;bottom:calc(var(--unav-card-b,18px) + env(safe-area-inset-bottom,0px));width:min(420px,calc(100vw - 24px));transform:translateX(-50%);display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:14px;padding:14px 12px 14px 16px;border-radius:var(--r-3,14px);border:1px solid var(--unav-line2,var(--line-2,rgba(150,180,255,.3)));background:var(--unav-bg,var(--surface-1,#0e1524));color:var(--unav-fg,var(--text-1,#e9eef6));box-shadow:0 18px 48px rgba(0,0,0,.45),0 2px 6px rgba(0,0,0,.2);font-family:var(--font-ui,inherit);animation:unavCard .32s cubic-bezier(.2,.8,.3,1)}
+.unav-card .st{display:grid;place-items:center;width:58px;height:58px;border-radius:50%;border:2px solid var(--unav-stamp,#e8a72c);color:var(--unav-stamp,#e8a72c);position:relative;transform:rotate(-10deg);animation:unavStamp .46s .12s cubic-bezier(.2,1.5,.4,1) both}
+.unav-card .st::after{content:"";position:absolute;inset:4px;border-radius:50%;border:1px dashed currentColor;opacity:.7}
+.unav-card .st svg{width:28px;height:28px;fill:currentColor}
+.unav-card b{display:block;font-size:15px;font-weight:800;line-height:1.35}
+.unav-card p{margin:3px 0 0;font-size:13px;line-height:1.5;color:var(--unav-fg2,var(--text-2,#b3bfd0))}
+.unav-card a{color:inherit;font-weight:600;text-decoration:underline;text-underline-offset:3px;white-space:nowrap}
+.unav-card button{align-self:start;display:grid;place-items:center;width:36px;height:36px;border:0;border-radius:10px;background:none;color:var(--unav-fg2,var(--text-2,#b3bfd0));cursor:pointer;position:relative}
+.unav-card button::before{content:"";position:absolute;inset:-4px}
+.unav-card button svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round}
+@keyframes unavCard{from{opacity:0;transform:translate(-50%,16px)}}
+@keyframes unavStamp{from{opacity:0;transform:rotate(14deg) scale(1.7)}}
 @media (max-width:860px){.unav-btn .unav-tx{display:none}.unav-btn{padding:0 7px}}
 @media (max-width:380px){.unav-btn .unav-cv{display:none}.unav-btn{padding:0 6px}}
-@media (prefers-reduced-motion:reduce){.unav-pop,.unav-btn,.unav-cv{transition:none}}
-@media print{.unav{display:none}}`;
+@media (prefers-reduced-motion:reduce){.unav-pop,.unav-btn,.unav-cv{transition:none}.unav-card,.unav-card .st{animation:none}}
+@media print{.unav,.unav-card,.unav-pop{display:none}}`;
   const IC = {
     grid: '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="2.6"/><ellipse cx="12" cy="12" rx="9.5" ry="4.2" transform="rotate(-24 12 12)"/><circle cx="19.4" cy="7.2" r="1.1" fill="currentColor" stroke="none"/></svg>',
     cv: '<svg class="unav-cv" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>',
     out: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 5h5v5"/><path d="M19 5l-8 8"/><path d="M11 6H7a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h9a2 2 0 0 0 2-2v-4"/></svg>',
+    star: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.2l2.6 5.5 6 .8-4.4 4.2 1.1 6-5.3-2.9-5.3 2.9 1.1-6L3.4 9.5l6-.8z"/></svg>',
+    x: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7l10 10M17 7 7 17"/></svg>',
     home: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-7 8 7"/><path d="M6 10v9h12v-9"/></svg>'
   };
   const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 
+  /* ── 탐험 여권(도장) ── */
+  const css = () => { if (!document.getElementById('unav-css')) { const st = document.createElement('style'); st.id = 'unav-css'; st.textContent = CSS; document.head.appendChild(st); } };
+  const stamps = () => { try { const o = JSON.parse(localStorage.getItem(KEY) || '{}'), s = {}; LABS.forEach(l => { if (o && o.s && typeof o.s[l.id] === 'string') s[l.id] = o.s[l.id]; }); return s; } catch (e) { return {}; } };
+  const saveStamps = s => { try { localStorage.setItem(KEY, JSON.stringify({ v: 1, s })); return true; } catch (e) { return false; } };
+  const redraws = [];
+  const redraw = () => redraws.forEach(f => f());
+  function clearStamps() { saveStamps({}); redraw(); }
+  let card = null, cardT = 0;
+  function closeCard() { clearTimeout(cardT); if (card) { card.remove(); card = null; } }
+  function stamp(id, o = {}) {
+    const lab = LABS.find(l => l.id === id), s = stamps(); if (!lab || s[id]) return false;
+    const d = new Date(), p = n => String(n).padStart(2, '0');
+    s[id] = d.getFullYear() + '-' + p(d.getMonth() + 1) + '-' + p(d.getDate());
+    saveStamps(s); redraw(); if (o.silent) return true;
+    css(); closeCard();
+    const n = Object.keys(s).length, all = n === LABS.length;
+    card = document.createElement('div'); card.className = 'unav-card'; card.setAttribute('role', 'status');
+    card.innerHTML = '<span class="st">' + IC.star + '</span><div><b>' + (all ? '도장 여섯 개를 다 모았어요!' : '「' + esc(lab.name) + '」 도장을 받았어요!') + '</b><p>별과 우주 탐험 여권 ' + n + '/' + LABS.length + ' · <a href="' + HUB + '#passport" target="_blank" rel="noopener">' + (all ? '탐험 증서 받기' : '여권 보기') + '</a></p></div><button type="button" aria-label="닫기">' + IC.x + '</button>';
+    card.querySelector('button').addEventListener('click', closeCard);
+    document.body.appendChild(card); cardT = setTimeout(closeCard, all ? 14000 : 8000);
+    return true;
+  }
+  global.addEventListener('storage', e => { if (e.key === KEY) redraw(); });   /* 다른 창에서 받은 도장도 바로 보이게 */
+
   function mount(host, o = {}) {
     if (!host) return null;
-    if (!document.getElementById('unav-css')) { const st = document.createElement('style'); st.id = 'unav-css'; st.textContent = CSS; document.head.appendChild(st); }
+    css();
     const cur = o.current, wrap = document.createElement('div'); wrap.className = 'unav';
     const btn = document.createElement('button'); btn.type = 'button'; btn.className = 'unav-btn'; btn.setAttribute('aria-haspopup', 'true'); btn.setAttribute('aria-expanded', 'false');
     btn.title = '8단원 별과 우주 — 다른 실험으로 이동'; btn.setAttribute('aria-label', '8단원 별과 우주, 다른 실험으로 이동');
     btn.innerHTML = IC.grid + '<span class="unav-tx">' + esc(o.label || '8단원 실험') + '</span>' + IC.cv;
     const pop = document.createElement('div'); pop.className = 'unav-pop'; pop.hidden = true; pop.setAttribute('role', 'menu'); pop.setAttribute('aria-label', '8단원 별과 우주 실험');
-    pop.innerHTML = '<div class="unav-head"><b>별과 우주</b><span>중2 · 8단원 실험 5개</span></div>' +
-      LABS.map((l, i) => l.id === cur
-        ? '<div class="unav-item" role="menuitem" aria-current="page" tabindex="-1"><span class="unav-n">' + (i + 1) + '</span><span class="unav-t"><b>' + esc(l.name) + '</b><span>' + esc(l.sub) + '</span></span><span class="unav-now">지금 화면</span></div>'
-        : '<a class="unav-item" role="menuitem" tabindex="-1" href="' + l.url + '" target="_blank" rel="noopener"><span class="unav-n">' + (i + 1) + '</span><span class="unav-t"><b>' + esc(l.name) + '</b><span>' + esc(l.sub) + '</span></span>' + IC.out + '</a>').join('') +
-      '<div class="unav-sep" role="separator"></div>' +
-      '<a class="unav-item unav-hub" role="menuitem" tabindex="-1" href="' + HUB + '" target="_blank" rel="noopener"><span class="unav-n">' + IC.home + '</span><span class="unav-t"><b>실험 모음</b><span>별과 우주 실험 한눈에 보기</span></span>' + IC.out + '</a>';
+    const draw = () => {
+      const got = stamps(), n = Object.keys(got).length;
+      const num = (l, i) => got[l.id] ? '<span class="unav-n is-st" title="' + got[l.id] + '에 받은 도장">' + IC.star + '</span>' : '<span class="unav-n">' + (i + 1) + '</span>';
+      const txt = l => '<span class="unav-t"><b>' + esc(l.name) + '</b><span>' + (got[l.id] ? '도장 받음 · ' + esc(l.sub) : '도장: ' + esc(l.mission)) + '</span></span>';
+      pop.innerHTML = '<div class="unav-head"><b>별과 우주</b><span>중2 · 8단원 실험 ' + LABS.length + '개</span><span class="unav-cnt">도장 ' + n + '/' + LABS.length + '</span></div>' +
+        LABS.map((l, i) => l.id === cur
+          ? '<div class="unav-item" role="menuitem" aria-current="page" tabindex="-1">' + num(l, i) + txt(l) + '<span class="unav-now">지금 화면</span></div>'
+          : '<a class="unav-item" role="menuitem" tabindex="-1" href="' + l.url + '" target="_blank" rel="noopener">' + num(l, i) + txt(l) + IC.out + '</a>').join('') +
+        '<div class="unav-sep" role="separator"></div>' +
+        '<a class="unav-item unav-hub" role="menuitem" tabindex="-1" href="' + HUB + '" target="_blank" rel="noopener"><span class="unav-n">' + IC.home + '</span><span class="unav-t"><b>실험 모음</b><span>별과 우주 실험 한눈에 보기</span></span>' + IC.out + '</a>' +
+        (n ? '<div class="unav-foot"><span>도장은 이 기기에만 남아요.</span><button type="button" class="unav-clr">도장 지우기</button></div>' : '');
+    };
+    draw(); redraws.push(draw);
     wrap.appendChild(btn); host.appendChild(wrap); document.body.appendChild(pop);
     const items = () => [...pop.querySelectorAll('.unav-item')];
     let open = false, timer = 0;
@@ -6005,7 +6172,7 @@ void main() {
     };
     const show = focusFirst => {
       if (open) return; open = true; clearTimeout(timer); pop.hidden = false; place(); btn.setAttribute('aria-expanded', 'true');
-      requestAnimationFrame(() => pop.classList.add('is-open'));
+      requestAnimationFrame(() => {if(open)pop.classList.add('is-open')});
       if (focusFirst) { const it = items(); (it.find(e => e.getAttribute('aria-current')) || it[0]).focus(); }
     };
     const hide = back => {
@@ -6024,14 +6191,18 @@ void main() {
       else if (e.key === 'Tab') hide();
       if (/^[a-zA-Z0-9 ]$/.test(e.key)) e.stopPropagation(); /* 실험실 단축키(D·F·R·숫자)가 메뉴 안에서 눌리지 않게 */
     });
-    pop.addEventListener('click', e => { if (e.target.closest('a')) hide(); });
+    pop.addEventListener('click', e => {
+      if (e.target.closest('a')) { hide(); return; }
+      const c = e.target.closest('.unav-clr'); if (!c) return;
+      if (c.dataset.sure) { clearStamps(); (items()[0] || btn).focus(); } else { c.dataset.sure = '1'; c.textContent = '한 번 더 누르면 지워요'; }
+    });
     document.addEventListener('pointerdown', e => { if (open && !pop.contains(e.target) && !wrap.contains(e.target)) hide(); }, true);
     document.addEventListener('keydown', e => { if (open && e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); hide(true); } }, true); /* 마우스로 연 뒤에도 Esc로 닫힌다 */
     global.addEventListener('resize', () => { if (open) place(); });
     global.addEventListener('blur', () => hide());
     return { el: wrap, button: btn, pop, show, hide, isOpen: () => open };
   }
-  global.UnitNav = { mount, LABS, HUB };
+  global.UnitNav = { mount, stamp, stamps, clearStamps, LABS, HUB };
 })(window);
 
 </script>
@@ -6039,8 +6210,10 @@ void main() {
 /* ───────────────────────── 과학 값 한 곳: 풍선 모형 · 우주 모형 · 표기 · 아이콘 ─────────────────────────
    과학 진실층(§5.5.5): 이 파일의 값과 함수만 수치를 만든다. 장면·표·저장 이미지·간이 실험이 모두 여기서 값을 읽는다.
    교육과정 [9과15-03] 해설대로 적색 편이·허블 법칙·가속 팽창은 다루지 않는다(식·용어를 화면에 쓰지 않는다). */
-const APP_VERSION = '2.0.1';
-const APP_DATE = '2026-12-09';
+/* 구형 아이패드(iPadOS 15)·크롬 98 이하에는 roundRect가 없다 → 모서리가 각진 네모로 대신 그린다(없으면 3D 화면의 결과 저장이 멈춤 — vendor/stage3d.js가 쓴다) */
+if (typeof CanvasRenderingContext2D === 'function' && !CanvasRenderingContext2D.prototype.roundRect) CanvasRenderingContext2D.prototype.roundRect = function (x, y, w, h) { this.rect(x, y, w, h); };
+const APP_VERSION = '2.1';
+const APP_DATE = '2026-12-25';
 const LAB_ID = 'expansion';
 const LAB_TITLE = '우주 팽창';
 const LAB_FILE = '우주팽창';
@@ -6357,18 +6530,30 @@ function pillSize(text, px, fsPx = 14) {
   return [fs * (len + 1.1), fs * 1.75];
 }
 /* 붙임딱지가 화면에서 차지하는 원(이름표가 피할 자리) */
-function stickerDisks(S, R, Rmm, px) { const k = R / Rmm; return STICKERS.filter(t => visOf(t.u) > 0).map(t => { const q = sp(S, R, t.u); return [q[0], q[1], 12 * k + 3 * px]; }); }
+function stickerDisks(S, R, Rmm, px, only) { const k = R / Rmm; return STICKERS.filter(t => visOf(t.u) > 0 && (!only || only.includes(t.n))).map(t => { const q = sp(S, R, t.u); return [q[0], q[1], 12 * k + 3 * px]; }); }
 function rectHitsDisk(x, y, w, h, d) { const cx = clamp(d[0], x - w / 2, x + w / 2), cy = clamp(d[1], y - h / 2, y + h / 2); return Math.hypot(cx - d[0], cy - d[1]) < d[2]; }
+/* 선분 a–b가 직사각형 r = [가운데 x, 가운데 y, 폭, 높이]를 지나는가 */
+function segHitsRect(a, b, r) {
+  let t0 = 0, t1 = 1; const dx = b[0] - a[0], dy = b[1] - a[1];
+  for (const [p, q] of [[-dx, a[0] - r[0] + r[2] / 2], [dx, r[0] + r[2] / 2 - a[0]], [-dy, a[1] - r[1] + r[3] / 2], [dy, r[1] + r[3] / 2 - a[1]]]) {
+    if (!p) { if (q < 0) return false; continue; }
+    const t = q / p; if (p < 0) { if (t > t1) return false; if (t > t0) t0 = t; } else { if (t < t0) return false; if (t < t1) t1 = t; }
+  }
+  return true;
+}
+/* 이름표를 (x, y)에 두었을 때 겹치는 정도(0 = 빈자리). line = { from, rect }: 연결선이 그 글자 자리를 가로지르지 않게(v2.1) */
+function pillCost(x, y, [w, h], avoid, rects, bounds, line) {
+  let c = 0;
+  if (bounds && !(x - w / 2 >= bounds[0] && x + w / 2 <= bounds[2] && y - h / 2 >= bounds[1] && y + h / 2 <= bounds[3])) c += 6;
+  for (const d of avoid) if (rectHitsDisk(x, y, w, h, d)) c += 3;
+  for (const r of rects) if (Math.abs(r[0] - x) < (r[2] + w) / 2 && Math.abs(r[1] - y) < (r[3] + h) / 2) c += 2;
+  if (line && segHitsRect(line.from, [x, y], line.rect)) c += 2;
+  return c;
+}
 /* 기준점 둘레에서 붙임딱지·다른 이름표와 겹치지 않는 자리를 고른다(방향 순서대로, 가까운 거리부터) */
-function placePill(anchor, sz, avoid, dirs, step, rects = [], bounds = null) {
-  const [w, h] = sz;
-  const cost = (x, y) => {
-    let c = 0;
-    if (bounds && !(x - w / 2 >= bounds[0] && x + w / 2 <= bounds[2] && y - h / 2 >= bounds[1] && y + h / 2 <= bounds[3])) c += 6;
-    for (const d of avoid) if (rectHitsDisk(x, y, w, h, d)) c += 3;
-    for (const r of rects) if (Math.abs(r[0] - x) < (r[2] + w) / 2 && Math.abs(r[1] - y) < (r[3] + h) / 2) c += 2;
-    return c;
-  };
+function placePill(anchor, sz, avoid, dirs, step, rects = [], bounds = null, line = null) {
+  const [w, h] = sz, cost = (x, y) => pillCost(x, y, sz, avoid, rects, bounds, line);
+  if (bounds) anchor = [clamp(anchor[0], bounds[0] + w / 2, Math.max(bounds[0] + w / 2, bounds[2] - w / 2)), clamp(anchor[1], bounds[1] + h / 2, Math.max(bounds[1] + h / 2, bounds[3] - h / 2))];   // v2.1: 찾기 시작하는 자리를 무대 안으로(좁은 화면에서 이름표가 반대쪽 끝까지 가던 것)
   if (!cost(anchor[0], anchor[1])) return anchor;
   const all = dirs.concat([[1, 0], [-1, 0], [0, -1], [0, 1], [.71, .71], [-.71, .71], [.71, -.71], [-.71, -.71]]);
   let best = anchor, bc = cost(anchor[0], anchor[1]) + 1e-3;
@@ -6385,9 +6570,9 @@ function pillSVG(x, y, text, px, cls = '', fsPx = 14) {
   return `<g class="spill ${cls}"><rect x="${F1(x - w / 2)}" y="${F1(y - h / 2)}" width="${F1(w)}" height="${F1(h)}" rx="${F1(h / 2)}"/><text x="${F1(x)}" y="${F1(y + fs * .36)}" style="font-size:${F1(fs)}px">${escapeHtml(text)}</text></g>`;
 }
 /* 한 붙임딱지에서 모두 재기: 기준에서 다른 붙임딱지까지 표면을 따라 잇는 선과 거리(cm) */
-function spokesSVG(S, R, Rmm, ref, px, targets, bounds = null, rects0 = null) {
+function spokesSVG(S, R, Rmm, ref, px, targets, bounds = null, rects0 = null, only = null) {
   let s = '';
-  const ids = (targets || STICKERS.map(t => t.n)).filter(n => n !== ref);
+  const ids = (targets || only || STICKERS.map(t => t.n)).filter(n => n !== ref);
   for (const j of ids) {
     const ua = STK(ref).u, ub = STK(j).u, al = angOf(ua, ub), sa = Math.sin(al);
     const g = th => { const k1 = Math.sin(al - th) / sa, k2 = Math.sin(th) / sa; return [ua[0] * k1 + ub[0] * k2, ua[1] * k1 + ub[1] * k2, ua[2] * k1 + ub[2] * k2]; };
@@ -6396,7 +6581,7 @@ function spokesSVG(S, R, Rmm, ref, px, targets, bounds = null, rects0 = null) {
     for (let i = 0; i <= n; i++) { const p = sp(S, R, g(a0 + (a1 - a0) * i / n)); d += `${i ? 'L' : 'M'}${F1(p[0])} ${F1(p[1])}`; }
     s += `<path class="spoke" d="${d}" style="stroke-width:${F1(2 * px)};stroke-dasharray:${F1(6 * px)} ${F1(4 * px)}"/>`;
   }
-  const avoid = stickerDisks(S, R, Rmm, px), rects = rects0 ? rects0.slice() : [];
+  const avoid = stickerDisks(S, R, Rmm, px, only), rects = rects0 ? rects0.slice() : [];
   let pills = '';
   for (const j of ids) {
     const ua = STK(ref).u, ub = STK(j).u, a = sp(S, R, ua), b = sp(S, R, ub);
@@ -6405,13 +6590,38 @@ function spokesSVG(S, R, Rmm, ref, px, targets, bounds = null, rects0 = null) {
     const rx0 = b[0] - S[0], ry0 = b[1] - S[1], rl = Math.hypot(rx0, ry0) || 1, vx = rx0 / rl, vy = ry0 / rl;   // 풍선 중심에서 바깥쪽
     const rr = 12 * R / Rmm + 3 * px, reach = rr + (Math.abs(vx) * sz[0] + Math.abs(vy) * sz[1]) / 2 + 1 * px;
     const p = [b[0] + vx * reach, b[1] + vy * reach];
-    const q = placePill(p, sz, avoid, [[vx, vy], [ux, uy], [nx, ny], [-nx, -ny]], 4 * px, rects, bounds);
+    const q = placePill(p, sz, avoid, [[vx, vy], [ux, uy], [nx, ny], [-nx, -ny]], 4 * px, rects, bounds, rects0 && rects0.length ? { from: b, rect: rects0[0] } : null);
     rects.push([q[0], q[1], sz[0], sz[1]]);
     const far = Math.hypot(q[0] - b[0], q[1] - b[1]);
     if (far > rr + Math.max(sz[0], sz[1]) * .75) { const k = rr / far; pills += `<path class="pill-lead" d="M${F1(b[0] + (q[0] - b[0]) * k)} ${F1(b[1] + (q[1] - b[1]) * k)}L${F1(q[0])} ${F1(q[1])}" style="stroke-width:${F1(1.2 * px)}"/>`; }
     pills += pillSVG(q[0], q[1], txt, px, 'spk', 13);
   }
   return s + '<!--PILLS-->' + pills;
+}
+/* 붙임딱지 사이를 한꺼번에(v2.1 ‘예상하고 부풀리기’): 쌍마다 표면을 따라 잇는 점선과 거리 이름표. hot = 눈여겨볼 쌍 */
+const samePair = (p, q) => !!(p && q && p[0] === q[0] && p[1] === q[1]);
+function pairsSVG(S, R, Rmm, pairs, px, bounds, rects0, hot, only) {
+  const P = only.map(n => sp(S, R, STK(n).u)), g0 = [P.reduce((a, p) => a + p[0], 0) / P.length, P.reduce((a, p) => a + p[1], 0) / P.length];
+  const rects = rects0 ? rects0.slice() : [], avoid = stickerDisks(S, R, Rmm, px, only), L = [];
+  let lines = '', pills = '';
+  for (const p of pairs) {
+    const ua = STK(p[0]).u, ub = STK(p[1]).u, al = angOf(ua, ub), sa = Math.sin(al), on = samePair(p, hot);
+    const g = th => { const k1 = Math.sin(al - th) / sa, k2 = Math.sin(th) / sa; return [ua[0] * k1 + ub[0] * k2, ua[1] * k1 + ub[1] * k2, ua[2] * k1 + ub[2] * k2]; };
+    const a0 = 11 / Rmm, a1 = al - 11 / Rmm, n = 18; let d = '';
+    for (let i = 0; i <= n; i++) { const q = sp(S, R, g(a0 + (a1 - a0) * i / n)); d += `${i ? 'L' : 'M'}${F1(q[0])} ${F1(q[1])}`; if (i % 3 === 0) avoid.push([q[0], q[1], 3 * px]); }
+    lines += `<path class="spoke${on ? ' hot' : ''}" d="${d}" style="stroke-width:${F1((on ? 3.4 : 2) * px)};stroke-dasharray:${F1(6 * px)} ${F1(4 * px)}"/>`;
+    L.push({ p, on, m: sp(S, R, g(al / 2)), a: sp(S, R, ua), b: sp(S, R, ub) });
+  }
+  for (const { p, on, m, a, b } of L) {
+    const txt = `${cm1(tapeRead(Rmm * 2, ...p))} cm`, sz = pillSize(txt, px, 13), tx = b[0] - a[0], ty = b[1] - a[1], tl = Math.hypot(tx, ty) || 1;
+    let nx = -ty / tl, ny = tx / tl; if (nx * (m[0] - g0[0]) + ny * (m[1] - g0[1]) < 0) { nx = -nx; ny = -ny; }        // 세 붙임딱지의 바깥쪽
+    const reach = (Math.abs(nx) * sz[0] + Math.abs(ny) * sz[1]) / 2 + 6 * px;
+    const q = placePill([m[0] + nx * reach, m[1] + ny * reach], sz, avoid, [[nx, ny], [tx / tl, ty / tl], [-tx / tl, -ty / tl], [-nx, -ny]], 4 * px, rects, bounds);
+    rects.push([q[0], q[1], sz[0], sz[1]]);
+    if (Math.hypot(q[0] - m[0], q[1] - m[1]) > reach + 14 * px) pills += `<path class="pill-lead" d="M${F1(m[0])} ${F1(m[1])}L${F1(q[0])} ${F1(q[1])}" style="stroke-width:${F1(1.2 * px)}"/>`;
+    pills += pillSVG(q[0], q[1], txt, px, on ? 'spk hot' : 'spk', 13);
+  }
+  return lines + '<!--PILLS-->' + pills;
 }
 
 /* 풍선 한 개(몸통·격자·붙임딱지). 실험대·간이 실험·원리 카드·문항 그림이 모두 이 함수로 그린다 */
@@ -6487,7 +6697,7 @@ class BalloonScene {
   build() {
     const [x, y, w, h] = this.vb, p = this.o.prefix;
     this.host.innerHTML = '';
-    const svg = this.svg = el('svg', { viewBox: `${x} ${y} ${w} ${h}`, class: 'scene-svg balloon-svg' + (this.o.mini ? ' mini-svg' : '') + (this.port ? ' port' : ''), role: 'img', 'aria-label': '탁자 위에 놓인 풍선 펌프와, 노즐에 끼운 고무풍선. 풍선에는 번호를 쓴 붙임딱지 여섯 개가 붙어 있다' }, this.host);
+    const svg = this.svg = el('svg', { viewBox: `${x} ${y} ${w} ${h}`, class: 'scene-svg balloon-svg' + (this.o.mini ? ' mini-svg' : '') + (this.port ? ' port' : ''), role: 'img', 'aria-label': '탁자 위에 놓인 풍선 펌프와, 노즐에 끼운 고무풍선. 풍선에는 번호를 쓴 붙임딱지 ' + (this.s.only ? '세' : '여섯') + ' 개가 붙어 있다' }, this.host);
     svg.innerHTML = `<defs><linearGradient id="${p}-wall" x1="0" y1="0" x2="0" y2="1"><stop offset="0" class="st-wall-0"/><stop offset="1" class="st-wall-1"/></linearGradient>
         <linearGradient id="${p}-top" x1="0" y1="0" x2="0" y2="1"><stop offset="0" class="st-table-back"/><stop offset=".55" class="st-table-sheen"/><stop offset="1" class="st-table-top"/></linearGradient>
         <linearGradient id="${p}-front" x1="0" y1="0" x2="0" y2="1"><stop offset="0" class="st-table-front-hi"/><stop offset="1" class="st-table-front"/></linearGradient>
@@ -6551,8 +6761,9 @@ class BalloonScene {
       dimRects.push([gq[0], gq[1], gsz[0], gsz[1]]);
     }
     if (s.mode === 'tape') over = tapeSVG(G.S, G.R, G.R, s.pair[0], s.pair[1], px, { bounds, rects: dimRects });
-    else over = spokesSVG(G.S, G.R, G.R, s.ref, px, targets, bounds, dimRects);
-    const stickers = targets ? [s.ref, ...targets] : null;
+    else if (s.mode === 'pairs') over = pairsSVG(G.S, G.R, G.R, s.pairs, px, bounds, dimRects, s.hot, s.only);
+    else over = spokesSVG(G.S, G.R, G.R, s.ref, px, targets, bounds, dimRects, s.only);
+    const stickers = targets ? [s.ref, ...targets] : s.only || null;       // only(v2.1): 놀이에서 보이는 붙임딱지 번호
     // 줄자·거리선은 붙임딱지 아래 층(줄자는 붙임딱지 옆으로 비껴 댄다)
     const [ovU, ovO = ''] = over.split('<!--PILLS-->');
     let html = balloonSVG(p, { S: G.S, R: G.R, Rmm: G.R, px, neck: { type: 'pump', N: G.N, M: G.M }, grid: s.grid, sel, ref: s.mode === 'all' ? s.ref : null, pend: s.pend, stickers, air: performance.now() < this.airT, under: `<g class="l-tape">${ovU}</g>`, over: `${ghost ? `<g class="l-ghost">${ghost}</g>` : ''}<g class="l-pills">${ovO}</g>` });
@@ -6564,7 +6775,7 @@ class BalloonScene {
     // 붙임딱지 누르는 자리
     const hr = Math.max(13, 22 * px), shownSet = new Set(stickers || STICKERS.map(t => t.n));
     this.hits.forEach((h, i) => {
-      const st = STICKERS[i], on = shownSet.has(st.n) && visOf(st.u) > 0, q = sp(G.S, G.R, st.u);
+      const st = STICKERS[i], on = shownSet.has(st.n) && visOf(st.u) > 0 && !s.lock, q = sp(G.S, G.R, st.u);
       h.setAttribute('transform', `translate(${F1(q[0])} ${F1(q[1])})`);
       h.firstElementChild.setAttribute('r', F1(hr)); h.lastElementChild.setAttribute('r', F1(hr + 2));
       h.style.display = on ? '' : 'none';
@@ -6588,7 +6799,8 @@ class BalloonScene {
     const row = (i, sym, t, t2) => `<g transform="translate(0 ${F1(i * lh * 2.05)})">${sym}<text class="lg-t" x="${F1(30 * px)}" y="${F1(5 * px)}" style="font-size:${fs}px">${t}</text><text class="lg-s" x="${F1(30 * px)}" y="${F1(5 * px + lh)}" style="font-size:${fs2}px">${t2}</text></g>`;
     const k = px;
     s += row(0, `<circle class="lg-stk" cx="${F1(11 * k)}" cy="0" r="${F1(9 * k)}"/><text class="lg-stk-n" x="${F1(11 * k)}" y="${F1(4 * k)}" style="font-size:${F1(11 * k)}px">1</text>`, '붙임딱지 = 은하', '지름 2 cm · 풍선을 불어도 그대로');
-    s += row(1, `<rect class="lg-tape" x="0" y="${F1(-5 * k)}" width="${F1(22 * k)}" height="${F1(10 * k)}" rx="${F1(1.5 * k)}"/><path class="lg-tick" d="M${F1(5 * k)} ${F1(-5 * k)}v${F1(5 * k)}M${F1(11 * k)} ${F1(-5 * k)}v${F1(3 * k)}M${F1(17 * k)} ${F1(-5 * k)}v${F1(5 * k)}"/>`, '줄자', '표면을 따라 붙임딱지 중심 사이를 재요');
+    if (this.s.only) s += row(1, `<path class="spoke" d="M0 0H${F1(22 * k)}" style="stroke-width:${F1(2.4 * k)};stroke-dasharray:${F1(6 * k)} ${F1(4 * k)}"/>`, '표면을 따라 잰 거리', '붙임딱지 중심 사이 · 단위 cm');
+    else s += row(1, `<rect class="lg-tape" x="0" y="${F1(-5 * k)}" width="${F1(22 * k)}" height="${F1(10 * k)}" rx="${F1(1.5 * k)}"/><path class="lg-tick" d="M${F1(5 * k)} ${F1(-5 * k)}v${F1(5 * k)}M${F1(11 * k)} ${F1(-5 * k)}v${F1(3 * k)}M${F1(17 * k)} ${F1(-5 * k)}v${F1(5 * k)}"/>`, '줄자', '표면을 따라 붙임딱지 중심 사이를 재요');
     let ri = 2;
     if (this.s.ghost && this.s.ghostD && Math.abs(this.s.ghostD - this.s.D) > 2) s += row(ri++, `<circle class="lg-ghost" cx="${F1(11 * k)}" cy="0" r="${F1(9 * k)}" style="stroke-width:${F1(1.4 * k)};stroke-dasharray:${F1(3 * k)} ${F1(2.4 * k)}"/><circle class="lg-ghost" cx="${F1(8 * k)}" cy="${F1(2 * k)}" r="${F1(3 * k)}" style="stroke-width:${F1(1.1 * k)}"/>`, '처음 크기', `지름 ${cm1(this.s.ghostD)} cm였을 때의 풍선과 붙임딱지 자리`);
     if (this.s.grid) s += row(ri++, `<path class="lg-grid" d="M0 ${F1(-7 * k)}Q${F1(11 * k)} ${F1(-3 * k)} ${F1(22 * k)} ${F1(-7 * k)}M0 ${F1(5 * k)}Q${F1(11 * k)} ${F1(9 * k)} ${F1(22 * k)} ${F1(5 * k)}M${F1(7 * k)} ${F1(-9 * k)}V${F1(9 * k)}M${F1(16 * k)} ${F1(-9 * k)}V${F1(9 * k)}"/>`, '마커 격자 = 우주 공간', `한 칸 ${cm1(gridCellMM(this.s.D))} cm · 고무와 함께 늘어나요`);
@@ -6604,14 +6816,15 @@ class BalloonScene {
   }
   /* ── 조작 ── */
   inflate(dV) {
-    const s = this.s, V = volOf(s.D) + dV;
+    const s = this.s, V = volOf(s.D) + dV, top = s.Dmax || D_MAX;          // Dmax(v2.1): 놀이에서 정한 크기에 이르면 거기서 멈춘다
     let D = dOfVol(V);
-    if (D >= D_MAX) { D = D_MAX; if (dV > 0 && !this.maxWarned) { this.maxWarned = true; this.onChange('max'); } }
+    if (D >= top) { D = top; if (dV > 0 && !this.maxWarned) { this.maxWarned = true; this.onChange('max'); } }
     else this.maxWarned = false;
     if (D !== s.D) { s.D = D; this.airT = performance.now() + 220; }
     return D;
   }
   setOut(out, inflate = true) {
+    if (this.s.hold) { if (inflate && out < this.s.out) this.onChange('hold'); return; }      // hold(v2.1): 놀이에서 예상을 고르기 전에는 펌프를 잠근다
     const s = this.s, o2 = clamp(out, OUT_MIN, OUT_MAX), push = s.out - o2;
     if (push > 0 && inflate) { this.inflate(push / PUMP_STROKE * PUMP_VOL); if (!s.pumped) { s.pumped = true; } }
     s.out = o2;
@@ -6619,10 +6832,11 @@ class BalloonScene {
   }
   stroke() {   // 펌프질 한 번: 당겼다가(0.18 s) 끝까지 민다(0.36 s)
     if (this.anim && this.anim.kind === 'stroke') return;
+    if (this.s.hold) { this.onChange('hold'); return; }
     this.stop();
     const s = this.s, o0 = s.out, t0 = performance.now(), T1 = REDUCED ? 60 : 180, T2 = REDUCED ? 120 : 360;
     const step = now => {
-      const e = now - t0;
+      const e = Math.max(0, now - t0);                                     // v2.1: 첫 장면의 시각이 t0보다 앞서면 손잡이 자리가 음수가 되어 막대 폭 오류가 났다
       if (e < T1) { s.out = lerp(o0, OUT_MAX, easeOut(e / T1)); this.render(); }
       else { const k = Math.min(1, (e - T1) / T2); this.setOut(lerp(OUT_MAX, OUT_MIN, easeInOut(k))); if (k >= 1) { this.anim = null; this.render(); this.onChange('pump-end'); return; } }
       this.anim = { kind: 'stroke', id: requestAnimationFrame(step) };
@@ -6636,7 +6850,7 @@ class BalloonScene {
     if (!animate || REDUCED || Math.abs(D - d0) < 1) { s.D = D; this.render(); this.onChange('size'); return; }
     const t0 = performance.now(), T = 900;
     const step = now => {
-      const k = Math.min(1, (now - t0) / T);
+      const k = clamp((now - t0) / T, 0, 1);
       s.D = lerp(d0, D, easeInOut(k)); if (D > d0) this.airT = now + 200;
       this.render(); this.onChange('size-anim');
       if (k < 1) this.anim = { kind: 'size', id: requestAnimationFrame(step) }; else { this.anim = null; s.D = D; this.render(); this.onChange('size'); }
@@ -6646,7 +6860,7 @@ class BalloonScene {
   stop() { if (this.anim) { cancelAnimationFrame(this.anim.id); this.anim = null; } }
   pick(n) {
     const s = this.s;
-    if (this.o.targets) return;
+    if (this.o.targets || s.lock || (s.only && !s.only.includes(n))) return;
     if (s.mode === 'all') { s.ref = n; s.pend = null; }
     else if (s.pend == null) { s.pend = n; }
     else if (s.pend === n) { s.pend = null; }
@@ -6684,6 +6898,8 @@ class BalloonScene {
     });
   }
   destroy() { this.stop(); if (this.ro) this.ro.disconnect(); }
+  /* 풍선이 무대에서 차지하는 원(px) — 맞혔을 때 빛 번짐을 그 자리에 겹친다 */
+  ball() { const G = this.geom(), m = this.svg.getScreenCTM(), h = this.host.getBoundingClientRect(); return m ? { x: m.a * G.S[0] + m.e - h.left, y: m.d * G.S[1] + m.f - h.top, r: G.R * m.a } : null; }
   /* 저장 이미지·상태 문장 */
   statusLines() {
     const s = this.s;
@@ -6713,13 +6929,13 @@ const B3 = {
   LIFT: { ring: .016, tape: .026, spoke: .02, stk: .052, hit: .065, read: .075 },   // 표면 위로 띄우는 높이(cm) = 층 순서. 평면 그림처럼 붙임딱지가 줄자·점선보다 위(번호가 가리지 않게)
   NA: 46, NB: 18, NS: 72, NT: 80, TAPE_CM: 32,       // 몸통 윤곽 점 수(구 · 꼭지 곡선) · 둘레 조각 수 · 줄자 길이 조각 수 · 줄자 그림이 담는 길이(−1 ~ 31 cm)
   VIEWS: { front: { theta: 8, phi: 76, f: 0 }, top: { theta: 2, phi: 34, f: 0 }, bench: { theta: -14, phi: 68, f: 1 } },
-  C: { rubber: 0x7b61ff, thin: 0xc7baff, sticker: '#ffb347', stickerRim: '#ffd79c', stickerEdge: '#b8741a', ink: '#2a1a05', tape: '#f3eee2', tapeEdge: '#b9ae94', tapeInk: '#23262d', tapeTip: '#c9d1da', read: 0xff5d73, grid: 0x6fe0cf, ghost: 0xcfd8e3, pump: '#f0c02a', pumpCap: 0xc9950c, pumpInk: '#4a3500', grip: 0x262b33, metal: 0xb7c0ca, table: 0x2b3646 }
+  C: { rubber: 0x7b61ff, thin: 0xc7baff, sticker: '#ffb347', stickerRim: '#ffd79c', stickerEdge: '#b8741a', ink: '#2a1a05', tape: '#f3eee2', tapeEdge: '#b9ae94', tapeInk: '#23262d', tapeTip: '#c9d1da', read: 0xff5d73, grid: 0x6fe0cf, ghost: 0xcfd8e3, hot: 0x7fe0cf, pump: '#f0c02a', pumpCap: 0xc9950c, pumpInk: '#4a3500', grip: 0x262b33, metal: 0xb7c0ca, table: 0x2b3646 }
 };
 
 class Balloon3D {
   constructor(state) {
     const T = THREE;
-    this.s = state; this.on = false; this.flat = null; this.f = 0; this._key = null; this._D = 0; this._out = null; this._camK = ''; this._need = true; this._fit = 36;
+    this.s = state; this.on = false; this.flat = null; this.f = 0; this._key = null; this._D = 0; this._out = null; this._camK = ''; this._need = true; this._fit = 36; this._gv = 'front'; this._held = {}; this._snap = true;
     const host = this.host = document.createElement('div'); host.className = 'stage-3d';
     const st = this.stage = new Stage3D(host, {
       label: '3D 풍선 실험: 탁자 위에 놓인 풍선 펌프와, 노즐에 끼운 고무풍선. 풍선에는 번호를 쓴 붙임딱지 여섯 개가 붙어 있다. 끌거나 화살표 키로 돌려 볼 수 있다',
@@ -6732,13 +6948,14 @@ class Balloon3D {
     this._lights(); this._table(); this._pumpBuild(); this._balloonBuild(); this._stickersBuild(); this._tapeBuild(); this._linesBuild(); this._ghostBuild(); this._labelsBuild(); this._uiBuild();
     st.resetView = ms => this.goView('front', ms);                      // ‘처음 시점’ 단추·Home 키 = 앞에서(풍선에 맞춘 구도)
     st.controls.addEventListener('start', () => { this.chips.set(''); if (this._vt) { this._vt.cancel(); this._vt = null; } });
-    st.onTap = d => { if (d && d.n && this.flat) this.flat.pick(d.n); };
+    st.onTap = d => { if (d && d.n && this.flat) this.flat.pick(d.n); };        // 놀이에서 잠근 붙임딱지는 pick()이 걸러 낸다
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { if (!this.stage) return; this._paintStickers(); this._paintBarrel(); this._tapeKey = ''; if (this.on) this.sync(true); });
   }
 
   /* ── 붙이기 · 떼기 ── */
   attach(parent, flat) {
     this.flat = flat; if (this.host.parentNode !== parent) parent.appendChild(this.host);
+    this.stage.canvas.setAttribute('aria-label', `3D 풍선 실험: 탁자 위에 놓인 풍선 펌프와, 노즐에 끼운 고무풍선. 풍선에는 번호를 쓴 붙임딱지 ${this.s.only ? '세' : '여섯'} 개가 붙어 있다. 끌거나 화살표 키로 돌려 볼 수 있다`);
     this.on = true; this.stage.resize(); this.sync(true); this.stage.start(); return this;
   }
   detach() { this.on = false; this.flat = null; this.stage.stop(); if (this._vt) { this._vt.cancel(); this._vt = null; } this.host.remove(); }
@@ -7037,13 +7254,13 @@ class Balloon3D {
     this.legend = document.createElement('div'); this.legend.className = 'b3-legend'; this.host.appendChild(this.legend);
   }
   _legendRows() {
-    const s = this.s, rows = [['stk', '붙임딱지 = 은하', '지름 2 cm · 풍선을 불어도 그대로'], ['tape', '줄자', '표면을 따라 붙임딱지 중심 사이를 재요']];
+    const s = this.s, rows = [['stk', '붙임딱지 = 은하', '지름 2 cm · 풍선을 불어도 그대로'], s.only ? ['line', '표면을 따라 잰 거리', '붙임딱지 중심 사이 · 단위 cm'] : ['tape', '줄자', '표면을 따라 붙임딱지 중심 사이를 재요']];
     if (this._ghostOn) rows.push(['ghost', '처음 크기', `지름 ${cm1(s.ghostD)} cm였을 때의 풍선과 붙임딱지 자리`]);
     if (s.grid) rows.push(['grid', '마커 격자 = 우주 공간', `한 칸 ${cm1(gridCellMM(s.D))} cm · 고무와 함께 늘어나요`]);
     return rows;
   }
   _legendSync() {
-    const sym = { stk: '<span class="nb" aria-hidden="true">1</span>', tape: '<i class="lg-i tape"></i>', ghost: '<i class="lg-i ghost"></i>', grid: '<i class="lg-i grid"></i>' };
+    const sym = { stk: '<span class="nb" aria-hidden="true">1</span>', tape: '<i class="lg-i tape"></i>', line: '<i class="lg-i line"></i>', ghost: '<i class="lg-i ghost"></i>', grid: '<i class="lg-i grid"></i>' };
     const h = this._legendRows().map(([k, t, t2]) => `<div class="b3-lg">${sym[k]}<p><b>${t}</b><span>${t2}</span></p></div>`).join('');
     if (h !== this._lgH) { this._lgH = h; this.legend.innerHTML = h; this._uiR = null; }
   }
@@ -7059,19 +7276,24 @@ class Balloon3D {
       for (const k of this.stk) { this._capSet(k.face.geometry, C, R, k.u, B3.LIFT.stk); this._capSet(k.hit.geometry, C, R, k.u, B3.LIFT.hit); this._capSet(k.ring.geometry, C, R, k.u, B3.LIFT.ring); this._capSet(k.dash.geometry, C, R, k.u, B3.LIFT.ring); }
       this._gridR = 0;
     }
-    const all = s.mode === 'all';
+    const all = s.mode === 'all', prs = s.mode === 'pairs';
     this._ghostOn = !!(s.ghost && s.ghostD && Math.abs(s.ghostD - D) > 2);
-    const key = [s.mode, s.pair.join('-'), s.ref, s.pend, s.grid, this._ghostOn, s.ghostD].join('|');
+    const key = [s.mode, s.pair.join('-'), s.ref, s.pend, s.grid, this._ghostOn, s.ghostD, s.only || '', prs ? s.pairs.join('/') : '', s.hot || '', !!s.lock].join('|');
     if (dChanged || key !== this._key) {
+      if (key !== this._key || force) this._snap = true;                  // 재는 것이 바뀌면 이름표를 새 자리에 바로 놓는다(돌리거나 부풀릴 때만 미끄러짐)
       this._key = key;
-      for (const k of this.stk) { const sel = !all && s.pair.includes(k.n), pend = !all && s.pend === k.n, ref = all && s.ref === k.n; k.dash.visible = pend; k.ring.visible = (sel || ref) && !pend; }
-      this.tape.visible = this.readL.visible = !all;
-      if (!all) { this._tapeSync(); this.L.tag.set(`${pairName(...s.pair)} ${cm1(tapeRead(D, ...s.pair))} cm`); }
+      for (const k of this.stk) {
+        const show = !s.only || s.only.includes(k.n), sel = s.mode === 'tape' && s.pair.includes(k.n), pend = s.mode === 'tape' && s.pend === k.n, ref = all && s.ref === k.n;
+        k.face.visible = show; k.hit.visible = show && !s.lock; k.dash.visible = pend && show; k.ring.visible = (sel || ref) && !pend && show;
+      }
+      this.tape.visible = this.readL.visible = s.mode === 'tape';
+      if (s.mode === 'tape') { this._tapeSync(); this.L.tag.set(`${pairName(...s.pair)} ${cm1(tapeRead(D, ...s.pair))} cm`); }
       this.spk.forEach((l, i) => {
-        const n = i + 1, on = all && n !== s.ref; l.visible = on; if (!on) return;
-        const G = this._gc(s.ref, n), a0 = 1.1 / this._R, a1 = G.al - 1.1 / this._R, p = [], C = this.C, rr = this._R + B3.LIFT.spoke;
+        const n = i + 1, pr = prs ? s.pairs[i] : all && n !== s.ref && (!s.only || s.only.includes(n)) ? [s.ref, n] : null; l.visible = !!pr; if (!pr) return;
+        const hot = prs && samePair(pr, s.hot); l.material.linewidth = hot ? 3.8 : 2.2; l.material.color.setHex(hot ? B3.C.hot : 0xf3eee2); this.L.spk[i].el.classList.toggle('hot', hot);
+        const G = this._gc(pr[0], pr[1]), a0 = 1.1 / this._R, a1 = G.al - 1.1 / this._R, p = [], C = this.C, rr = this._R + B3.LIFT.spoke;
         for (let j = 0; j < 25; j++) { const v = G.g(a0 + (a1 - a0) * j / 24); p.push(C[0] + rr * v[0], C[1] + rr * v[1], C[2] + rr * v[2]); }
-        this._setLine(l, p); this.L.spk[i].set(cm1(tapeRead(D, s.ref, n)));
+        this._setLine(l, p); this.L.spk[i].set(cm1(tapeRead(D, ...pr)) + (prs ? ' cm' : ''));
       });
       this.L.dim.set(`풍선 지름 ${cm1(D)} cm`);
       this.grid.visible = !!s.grid; if (s.grid && this._gridR !== this._R) this._gridSync();
@@ -7089,10 +7311,10 @@ class Balloon3D {
     if (this._first !== false) { this._first = false; this._applyCam(B3.VIEWS.front.theta, B3.VIEWS.front.phi, 1, 0); this.chips.set('front'); }
     else if (dChanged && !this._vt) { const v = this.stage.getView(); this._applyCam(v.theta, v.phi, v.r / this._fit, this.f); }
     // 기준 붙임딱지를 바꾸면(‘한 붙임딱지에서 모두’) 그 붙임딱지가 가운데 오도록 풍선을 돌려 보여 준다
-    if (all && (s.ref !== this._ref || this._mode !== 'all') && !force) this.lookAt(s.ref);
+    if (all && !s.only && (s.ref !== this._ref || this._mode !== 'all') && !force) this.lookAt(s.ref);
     // 줄자를 다른 쌍으로 옮겼는데 그 줄자가 풍선 뒤쪽에 있으면(돌려 둔 채 패널에서 고른 경우) 보이는 쪽으로 돌린다
     const pk = s.pair.join('-');
-    if (!all && !force && this._tag && (pk !== this._pair || this._mode !== 'tape')) {
+    if (s.mode === 'tape' && !force && this._tag && (pk !== this._pair || this._mode !== 'tape')) {
       const u = this._tag.u, cp = this.stage.camera.position, m = this._tag.mid, dx = cp.x - m[0], dy = cp.y - m[1], dz = cp.z - m[2], dl = Math.hypot(dx, dy, dz) || 1;
       if ((u[0] * dx + u[1] * dy + u[2] * dz) / dl < .35) { this.chips.set(''); this._tween({ theta: Math.atan2(u[0], u[2]) * 180 / Math.PI, phi: clamp(90 - Math.asin(clamp(u[1], -1, 1)) * 180 / Math.PI * .8 - 4, 30, 84), f: 0 }, 650); }
     }
@@ -7101,46 +7323,69 @@ class Balloon3D {
   }
 
   /* ── 시점 ── */
-  _fp(f, R) {
-    const st = this.stage, asp = Math.max(.3, st.w / st.h), hV = B3.FOV * Math.PI / 360, hH = Math.atan(Math.tan(hV) * asp);
-    // 풍선에 맞춘 거리: 넓은 무대에서는 펌프 손잡이까지 보이게 조금 물러나고, 위(시점 단추·지름 글자)와 아래(안내·처음 시점 단추)에 쓸 자리(px)를 남긴다
-    const wide = asp > 1.25, padT = wide && st.h >= 340 ? 58 : 98, padB = 46, free = Math.max(.3, 1 - (padT + padB) / Math.max(1, st.h));
-    const fb = Math.max((R + (wide ? 5 : 3.6)) / Math.sin(hV), R / free / Math.sin(hV), (R + 1.5) / Math.sin(hH));
-    const xl = B3.XN - (B3.XN - B3.BX0 + OUT_MAX / 10 + GRIP_W / 10) * Math.cos(B3.PA) * .9 - 1.6, xr = 1.9 * R + 1.8, yt = 2 * R + 3.6;
-    const fe = Math.max((xr - xl) / 2 / Math.tan(hH), (yt / 2 + .6) / Math.tan(hV)) * 1.03 + R * .55;        // 실험대 전체가 들어오는 거리
-    const sx = clamp((asp - 1.25) * .6, 0, .13);                                                            // 넓은 무대에서는 풍선을 조금 오른쪽에(왼쪽에 펌프가 보이게)
-    return { fb, fe, fit: fb + (fe - fb) * f, target: [.9 * R + ((xl + xr) / 2 - .9 * R) * f, R + 1.6 * f, 0], sx: sx * (1 - f), sy: (padT - padB) / 2 / Math.max(1, st.h) * (1 - f) };
+  /* 구도의 기준이 되는 풍선 반지름: 놀이(v2.1)에서는 다 부푼 크기에 맞춰 멈춰 두어, 풍선은 커지고 붙임딱지는 그대로인 것이 보이게 한다 */
+  get _Rv() { return this.s.lockR || this._R; }
+  /* 그 시점의 화면 좌표(cm, 가운데 = 보는 점)로 본 ‘당겨 놓은 펌프 손잡이 끝’: x 오른쪽 · y 위 · z 카메라 쪽 */
+  _gripAt(v, T) {
+    const th = v.theta * Math.PI / 180, ph = v.phi * Math.PI / 180, c = [Math.sin(ph) * Math.sin(th), Math.cos(ph), Math.sin(ph) * Math.cos(th)], r = [Math.cos(th), 0, -Math.sin(th)], u = cross3(c, r);
+    const L = B3.XN - B3.BX0 + OUT_MAX / 10 + GRIP_W / 10 + .4, d = [B3.XN - this.pumpAx.x * L - T[0], B3.YN - T[1], -this.pumpAx.z * L - T[2]];
+    return { x: dot3(d, r), y: dot3(d, u), z: dot3(d, c) };
   }
-  _applyCam(theta, phi, z, f) {
-    const st = this.stage, c = st.controls, P = this._fp(f, this._R);
+  _fp(f, R) {
+    const st = this.stage, w = Math.max(1, st.w), h = Math.max(1, st.h), asp = Math.max(.3, st.w / st.h), hV = B3.FOV * Math.PI / 360, tV = Math.tan(hV), hH = Math.atan(tV * asp);
+    // 풍선에 맞춘 거리: 넓은 무대에서는 펌프 손잡이까지 보이게 조금 물러나고, 위(시점 단추·지름 글자)와 아래(안내·처음 시점 단추)에 쓸 자리(px)를 남긴다
+    const wide = w >= 480 && asp > .95, V = wide && this._gv !== 'bench' && B3.VIEWS[this._gv], G = V ? this._gripAt(V, [.9 * R, R, 0]) : null;
+    this._wide = wide; this._uiRects();
+    let fb = Math.max((R + (wide ? 5 : 3.6)) / Math.sin(hV), (R + 1.5) / Math.sin(hH)), sx0 = clamp((asp - 1.25) * .6, 0, .13), need = 0;
+    // v2.1: ‘앞에서·위에서’에서 손잡이 끝이 왼쪽 밖으로 나가면 풍선을 오른쪽으로 더 옮긴다(풍선 오른쪽 끝이 무대 안에 남는 만큼만)
+    if (G) need = (-G.x / ((fb - G.z) * tV * asp) - 1 + 28 / w) / 2;
+    if (G) sx0 = clamp(need, sx0, Math.max(sx0, Math.min(.2, .5 - (R * 1.06 * h / (2 * fb * tV) + 20) / w)));
+    // v2.1: 지름 이름표(가운데 ±79 px)는 시점 단추 옆에 들어갈 자리가 있을 때만 단추 높이에 두고, 없으면 단추 아래로 내린다. 단추가 없으면(놀이·좁은 무대) 위 자리를 줄여 크게 보인다
+    const cw = this._cw, sB = .5 - (cw + 104) / w; if (wide && cw && sx0 > sB && sB >= Math.max(0, need)) sx0 = sB;      // 손잡이가 보이는 만큼만 남기고 단추 옆자리에 맞춘다
+    const rp = d => R / Math.sqrt(Math.max(.2, 1 - R * R / (d * d))) * h / (2 * d * tV), dl = pt => rp(Math.max(fb, R / Math.max(.3, 1 - (pt + 46) / h) / Math.sin(hV)));
+    const beside = wide && sx0 <= sB + 1e-6 && w * (.5 + sx0) - dl(58) > this._lr;                                          // 치수선이 왼쪽 범례 글자도 지나지 않을 때만
+    const padT = !cw ? 54 : beside ? 58 : w * (.5 + sx0) - dl(98) < this._lr ? Math.max(98, this._lb + 20) : 98, padB = cw ? 46 : 26, free = Math.max(.3, 1 - (padT + padB) / h), sy0 = (padT - padB) / 2 / h;
+    fb = Math.max(fb, R / free / Math.sin(hV));
+    if (G) fb = Math.max(fb, Math.min(fb * 1.55, Math.max(G.z - G.x / (tV * asp * (1 + 2 * sx0 - 28 / w)), G.z + (G.y + 2.4) / (tV * (1 + 2 * sy0 - 20 / h)))));
+    const xl = B3.XN - (B3.XN - B3.BX0 + OUT_MAX / 10 + GRIP_W / 10) * Math.cos(B3.PA) * .9 - 1.6, xr = 1.9 * R + 1.8;
+    // 실험대 전체가 들어오는 거리. v2.1: 낮은 무대(가로로 눕힌 휴대폰)에서도 지름 이름표가 위로 잘리거나 시점 단추에 겹치지 않게 위아래 자리를 남긴다
+    const tE = cw ? 94 : 54, bE = 18, fe = Math.max((xr - xl) / 2 / Math.tan(hH) * 1.03 + R * .55, R / Math.max(.3, 1 - (tE + bE) / h) / Math.sin(hV)), syE = (tE - bE) / 2 / h;
+    return { fb, fe, fit: fb + (fe - fb) * f, target: [.9 * R + ((xl + xr) / 2 - .9 * R) * f, R, 0], sx: sx0 * (1 - f), sy: sy0 + (syE - sy0) * f };
+  }
+  _applyCam(theta, phi, z, f, s0, k) {
+    const st = this.stage, c = st.controls, P = this._fp(f, this._Rv);
     c.minDistance = P.fb * .42; c.maxDistance = Math.max(P.fb, P.fe) * 1.45;
     this._fit = P.fit; this._busy = true; st.setView({ theta, phi: clamp(phi, 6, 88), r: clamp(z * P.fit, c.minDistance, c.maxDistance), target: P.target }, 0); this._busy = false;
-    this._shift(P.sx, P.sy);
+    if (s0) this._shift(s0[0] + (P.sx - s0[0]) * k, s0[1] + (P.sy - s0[1]) * k); else this._shift(P.sx, P.sy);
   }
   _shift(sx, sy) {
+    this._sh = [sx, sy];
     const st = this.stage, cam = st.camera, k = [sx.toFixed(4), sy.toFixed(4), st.w, st.h].join(); if (k === this._shK) return; this._shK = k;
     if (!sx && !sy) cam.clearViewOffset(); else cam.setViewOffset(st.w, st.h, -sx * st.w, -sy * st.h, st.w, st.h);
     st.dirty = true;
   }
   goView(id, ms) {
     const to = B3.VIEWS[id]; if (!to || !this.stage) return;
-    this.chips.set(id); this._tween({ theta: to.theta, phi: to.phi, z: 1, f: to.f }, ms == null ? 750 : ms);
+    this.chips.set(id); this._gv = id; this._low(id === 'top');
+    this._tween({ theta: to.theta, phi: to.phi, z: 1, f: to.f }, ms == null ? 750 : ms);
   }
+  /* ‘위에서’는 펌프 손잡이가 왼쪽 위로 오므로 범례를 왼쪽 아래로 내린다(v2.1) */
+  _low(on) { this._lgLow = !!on; this.legend.classList.toggle('low', this._lgLow); this._uiR = null; this._need = true; }
   /* 붙임딱지 n이 가운데 오도록 돌린다(거리·구도는 그대로) */
   lookAt(n, ms) { const t = STK(n); if (!t || !this.stage || !this.on) return; this.chips.set(''); this._tween({ theta: t.az, phi: clamp(90 - t.el * .8 - 4, 30, 84), f: 0 }, ms == null ? 650 : ms); }
   _tween(to, ms) {
-    const st = this.stage, v = st.getView(), from = { theta: v.theta, phi: v.phi, z: v.r / this._fit, f: this.f }, dth = ((to.theta - from.theta + 540) % 360) - 180, z1 = to.z == null ? from.z : to.z;
+    const st = this.stage, v = st.getView(), from = { theta: v.theta, phi: v.phi, z: v.r / this._fp(this.f, this._Rv).fit, f: this.f }, s0 = this._sh || [0, 0], dth = ((to.theta - from.theta + 540) % 360) - 180, z1 = to.z == null ? from.z : to.z;
     if (this._vt) this._vt.cancel();
-    this._vt = st.tween(ms, k => { this.f = from.f + (to.f - from.f) * k; this._applyCam(from.theta + dth * k, from.phi + (to.phi - from.phi) * k, from.z + (z1 - from.z) * k, this.f); this._need = true; }, { done: () => { this._vt = null; } });
+    this._vt = st.tween(ms, k => { this.f = from.f + (to.f - from.f) * k; this._applyCam(from.theta + dth * k, from.phi + (to.phi - from.phi) * k, from.z + (z1 - from.z) * k, this.f, s0, k); this._need = true; }, { done: () => { this._vt = null; } });
   }
   _viewEnd() {
     if (this._busy || this._vt || !this.on || !this.stage) return;
-    const v = this.stage.getView(), P = this._fp(this.f, this._R);
+    const v = this.stage.getView(), P = this._fp(this.f, this._Rv);
     if (Math.hypot(v.target[0] - P.target[0], v.target[1] - P.target[1], v.target[2] - P.target[2]) > .05) this._applyCam(v.theta, v.phi, v.r / this._fit, this.f);
   }
   _resized(w, h) {
     if (!this.stage) return;
-    this.host.classList.toggle('narrow', w < 560); this._uiR = null;
+    this.host.classList.toggle('narrow', w < 560); this._uiR = null; this._snap = true;
     if (!this._R) return;
     const v = this.stage.getView(); this._applyCam(v.theta, v.phi, v.r / this._fit, this.f); this._need = true;
   }
@@ -7150,7 +7395,22 @@ class Balloon3D {
     if (!this.on) return false;
     const p = this.stage.camera.position, t = this.stage.controls.target, k = [p.x.toFixed(3), p.y.toFixed(3), p.z.toFixed(3), t.x.toFixed(3), t.y.toFixed(3), this._shK].join();
     if (!this._need && k === this._camK) return false;
-    this._camK = k; this._need = false; this._place(); return false;
+    const now = performance.now(); this._dt = clamp(now - (this._pt || now), 8, 34); this._pt = now;
+    this._camK = k; this._need = false; this._slide = false; this._place(); if (this._slide) this._need = true;
+    return this._slide;                                                     // 이름표가 미끄러지는 동안은 계속 그린다
+  }
+  /* 이름표 자리 고르기(v2.1). ① 앞서 쓰던 자리가 아직 비어 있으면 그대로 둔다(돌릴 때마다 자리가 오락가락하지 않게)
+     ② 자리를 바꿔야 하면 건너뛰지 않고 미끄러지듯 옮긴다. base = 풍선에 붙은 기준점, start = 기본 자리, at = 붙는 곳 이름. 돌려주는 값 [보이는 x, y, 고른 자리] */
+  _slot(key, base, start, sz, avoid, dirs, step, rects, bounds, line, at) {
+    const H = this._held[key], keep = H && !this._snap && H.at === at, c = keep && (H.ox || H.oy) && Math.hypot(H.ox, H.oy) <= 44 ? [start[0] + H.ox, start[1] + H.oy] : null;
+    const q = c && !pillCost(c[0], c[1], sz, avoid, rects, bounds, line) ? c : placePill(start, sz, avoid, dirs, step, rects, bounds, line);
+    let x = q[0], y = q[1];
+    if (H && !this._snap && !REDUCED) {
+      const x0 = H.x + (keep ? base[0] - H.bx : 0), y0 = H.y + (keep ? base[1] - H.by : 0), dx = x - x0, dy = y - y0, d = Math.hypot(dx, dy);
+      if (d > .5) { const s = Math.min(d * (1 - Math.exp(-this._dt / 90)), .75 * this._dt) / d; x = x0 + dx * s; y = y0 + dy * s; this._slide = true; }
+    }
+    this._held[key] = { x, y, bx: base[0], by: base[1], ox: q[0] - start[0], oy: q[1] - start[1], at };
+    return [x, y, q];
   }
   _place() {
     const st = this.stage, cam = st.camera, s = this.s, R = this._R, C = this.C, V = this._v, L = this.L;
@@ -7176,7 +7436,7 @@ class Balloon3D {
     } else { L.ghost.on = false; for (const g of L.gn) g.on = false; }
     // 붙임딱지가 화면에서 차지하는 원(이름표가 피할 자리)
     const P3 = this.stk.map(k => add(C, k.u, R)), F = this.stk.map((k, i) => facing(k.u, P3[i])), S = P3.map(scr), kk = P3.map(ppc);
-    const avoid = []; this.stk.forEach((k, i) => { if (F[i] > 0) avoid.push([S[i][0], S[i][1], 1.2 * kk[i] + 3]); });
+    const shown = n => !s.only || s.only.includes(n), avoid = []; this.stk.forEach((k, i) => { if (F[i] > 0 && shown(k.n)) avoid.push([S[i][0], S[i][1], 1.2 * kk[i] + 3]); });
     const toWorld = (p3, k, dx, dy) => add(p3, rt, dx / k, up, -dy / k);
     for (const l of this.leads) l.visible = false;
     if (s.mode === 'tape' && this._tag) {
@@ -7187,35 +7447,50 @@ class Balloon3D {
         let rx = sm[0] - sC[0], ry = sm[1] - sC[1]; const rl = Math.hypot(rx, ry) || 1; rx /= rl; ry /= rl;
         const av = avoid.concat(T.body.map(p => { const q = scr(p); return [q[0], q[1], B3.TW / 2 * kt + 2]; }));
         // 먼저 줄자 끝 너머(줄자가 뻗는 쪽)에 붙여 본다. 그쪽이 풍선 뒤로 넘어가면 줄자 가운데의 바깥쪽에
-        const atEnd = facing(T.ue, T.end) > .2, A3 = atEnd ? T.end : T.mid, sA = atEnd ? scr(T.end) : sm; let dx0 = ox, dy0 = oy, from = se;
+        const fe = facing(T.ue, T.end), atEnd = this._atEnd = fe > (this._snap || !this._held.tag ? .2 : this._atEnd ? .1 : .3), A3 = atEnd ? T.end : T.mid, sA = atEnd ? scr(T.end) : sm; let dx0 = ox, dy0 = oy, from = se;
         if (atEnd) { const sb = scr(T.endB); dx0 = sA[0] - sb[0]; dy0 = sA[1] - sb[1]; const dl = Math.hypot(dx0, dy0) || 1; dx0 /= dl; dy0 /= dl; from = sA; }
         const half = (Math.abs(dx0) * sz[0] + Math.abs(dy0) * sz[1]) / 2 + 6, start = [from[0] + dx0 * half, from[1] + dy0 * half];
-        const q = placePill(start, sz, av, atEnd ? [[dx0, dy0], [ox, oy], [rx, ry], [0, -1], [1, 0], [-1, 0], [0, 1]] : [[ox, oy], [rx, ry], [0, -1], [1, 0], [-ox, -oy], [-1, 0], [0, 1]], 10, rects, bounds);
-        L.tag.pos.set(A3[0], A3[1], A3[2]); L.tag.dx = q[0] - sA[0]; L.tag.dy = q[1] - sA[1]; rects.push([q[0], q[1], sz[0], sz[1]]);
-        if (Math.hypot(q[0] - start[0], q[1] - start[1]) > sz[1] * 1.2) { const l = this.leads[0], ka = ppc(A3); l.visible = true; this._setLine(l, [...A3, ...toWorld(A3, ka, q[0] - sA[0], q[1] - sA[1])]); }
-      }
+        const [x, y, q] = this._slot('tag', sA, start, sz, av, atEnd ? [[dx0, dy0], [ox, oy], [rx, ry], [0, -1], [1, 0], [-1, 0], [0, 1]] : [[ox, oy], [rx, ry], [0, -1], [1, 0], [-ox, -oy], [-1, 0], [0, 1]], 10, rects, bounds, null, atEnd ? 'end' : 'mid');
+        L.tag.pos.set(A3[0], A3[1], A3[2]); L.tag.dx = x - sA[0]; L.tag.dy = y - sA[1]; rects.push([q[0], q[1], sz[0], sz[1]]);
+        if (Math.hypot(x - start[0], y - start[1]) > sz[1] * 1.2) { const l = this.leads[0], ka = ppc(A3); l.visible = true; this._setLine(l, [...A3, ...toWorld(A3, ka, x - sA[0], y - sA[1])]); }
+      } else this._held.tag = null;
       for (const l of L.spk) l.on = false;
+    } else if (s.mode === 'pairs') {                                        // 놀이(v2.1): 쌍마다 점선 가운데의 바깥쪽에 거리 이름표
+      L.tag.on = false;
+      const ids = s.only.map(n => n - 1), g0 = [ids.reduce((a, i) => a + S[i][0], 0) / ids.length, ids.reduce((a, i) => a + S[i][1], 0) / ids.length], M = s.pairs.map(p => { const g = this._gc(p[0], p[1]), u = g.g(g.al / 2), w3 = add(C, u, R); for (let j = 1; j < 8; j++) { const q = add(C, g.g(g.al * j / 8), R); avoid.push([...scr(q), 4]); } return { u, w3, on: facing(u, w3) > .08, m: scr(w3) }; });
+      L.spk.forEach((lb, i) => {
+        const p = s.pairs[i], O = M[i]; if (!p || !O.on) { lb.on = false; this._held['s' + i] = null; return; }
+        const a = S[p[0] - 1], b = S[p[1] - 1], m = O.m, sz = pillSize(lb.text, 1, 13.6), tx = b[0] - a[0], ty = b[1] - a[1], tl = Math.hypot(tx, ty) || 1; let nx = -ty / tl, ny = tx / tl; if (nx * (m[0] - g0[0]) + ny * (m[1] - g0[1]) < 0) { nx = -nx; ny = -ny; }
+        const reach = (Math.abs(nx) * sz[0] + Math.abs(ny) * sz[1]) / 2 + 7, [x, y, q] = this._slot('s' + i, m, [m[0] + nx * reach, m[1] + ny * reach], sz, avoid, [[nx, ny], [tx / tl, ty / tl], [-tx / tl, -ty / tl], [-nx, -ny]], 4, rects, bounds, null, 'pair');
+        rects.push([q[0], q[1], sz[0], sz[1]]); lb.on = true; lb.pos.set(O.w3[0], O.w3[1], O.w3[2]); lb.dx = x - m[0]; lb.dy = y - m[1];
+        if (Math.hypot(x - m[0], y - m[1]) > reach + 14) { const l = this.leads[i], kk0 = ppc(O.w3); l.visible = true; this._setLine(l, [...O.w3, ...toWorld(O.w3, kk0, x - m[0], y - m[1])]); }
+      });
     } else {
       L.tag.on = false;
       const ri = s.ref - 1, sa = S[ri];
       this.stk.forEach((k, i) => {
-        const lb = L.spk[i]; if (i === ri || F[i] < .1) { lb.on = false; return; }
+        const lb = L.spk[i]; if (i === ri || F[i] < .1 || !shown(k.n)) { lb.on = false; this._held['s' + i] = null; return; }
         const sb = S[i], sz = pillSize(lb.text, 1, 13.6), tx = sb[0] - sa[0], ty = sb[1] - sa[1], tl = Math.hypot(tx, ty) || 1, ux = tx / tl, uy = ty / tl;
         const r0x = sb[0] - sC[0], r0y = sb[1] - sC[1], rl = Math.hypot(r0x, r0y) || 1, vx = rl < 6 ? ux : r0x / rl, vy = rl < 6 ? uy : r0y / rl;     // 풍선 중심에서 바깥쪽
         const rr = (1.2 * kk[i] + 3) * Math.max(.45, F[i]), reach = rr + (Math.abs(vx) * sz[0] + Math.abs(vy) * sz[1]) / 2 + 2;
-        const q = placePill([sb[0] + vx * reach, sb[1] + vy * reach], sz, avoid, [[vx, vy], [ux, uy], [-uy, ux], [uy, -ux]], 4, rects, bounds);
-        rects.push([q[0], q[1], sz[0], sz[1]]); lb.on = true; lb.pos.set(P3[i][0], P3[i][1], P3[i][2]); lb.dx = q[0] - sb[0]; lb.dy = q[1] - sb[1];
-        const far = Math.hypot(q[0] - sb[0], q[1] - sb[1]);
-        if (far > rr + Math.max(sz[0], sz[1]) * .75) { const l = this.leads[i], k0 = Math.min(.9, (1.06 * kk[i] + 2) / far); l.visible = true; this._setLine(l, [...toWorld(P3[i], kk[i], (q[0] - sb[0]) * k0, (q[1] - sb[1]) * k0), ...toWorld(P3[i], kk[i], q[0] - sb[0], q[1] - sb[1])]); }
+        const [x, y, q] = this._slot('s' + i, sb, [sb[0] + vx * reach, sb[1] + vy * reach], sz, avoid, [[vx, vy], [ux, uy], [-uy, ux], [uy, -ux]], 4, rects, bounds, { from: sb, rect: rects[0] }, 'stk');
+        rects.push([q[0], q[1], sz[0], sz[1]]); lb.on = true; lb.pos.set(P3[i][0], P3[i][1], P3[i][2]); lb.dx = x - sb[0]; lb.dy = y - sb[1];
+        const far = Math.hypot(x - sb[0], y - sb[1]);
+        if (far > rr + Math.max(sz[0], sz[1]) * .75) { const l = this.leads[i], k0 = Math.min(.9, (1.06 * kk[i] + 2) / far); l.visible = true; this._setLine(l, [...toWorld(P3[i], kk[i], (x - sb[0]) * k0, (y - sb[1]) * k0), ...toWorld(P3[i], kk[i], x - sb[0], y - sb[1])]); }
       });
     }
-    st.dirty = true;
+    this._snap = false; st.dirty = true;
   }
+  /* 풍선이 무대에서 차지하는 원(px) · 맞혔을 때 고무가 한 번 밝아졌다 돌아온다(v2.1) */
+  ball() { const st = this.stage, C = this.C, p = st.camera.position, q = st.toScreen(this._v.set(C[0], C[1], C[2])), d = Math.hypot(p.x - C[0], p.y - C[1], p.z - C[2]), R = this._R; return { x: q.x, y: q.y, r: R / Math.sqrt(Math.max(.2, 1 - R * R / (d * d))) * st.h / (2 * d * Math.tan(B3.FOV * Math.PI / 360)) }; }
+  flash() { if (REDUCED || !this.on) return; this.stage.tween(900, (e, k) => { this.rubber.emissiveIntensity = .1 + .9 * Math.sin(Math.PI * k); }, { done: () => { this.rubber.emissiveIntensity = .1; } }); }
   /* 무대 안 단추·범례가 차지하는 자리(이름표가 피한다) */
   _uiRects() {
-    if (this._uiR) return this._uiR;
-    const hb = this.host.getBoundingClientRect(), out = [];
-    for (const el of [this.chips.el, this.legend]) { if (!el || !el.offsetWidth) continue; const r = el.getBoundingClientRect(); out.push([r.left - hb.left + r.width / 2, r.top - hb.top + r.height / 2, r.width + 8, r.height + 8]); }
+    const gone = !!this.stage._hintGone; if (this._uiR && this._uiG === gone) return this._uiR;
+    this._uiG = gone; const hb = this.host.getBoundingClientRect(), out = [];
+    for (const el of [this.chips.el, this.legend, ...this.host.querySelectorAll('.s3d-reset,.s3d-hint:not(.is-gone)')]) {       // v2.1: 아래쪽 ‘끌어서 돌려 보기’·‘처음 시점’도 피한다
+      if (!el || !el.offsetWidth) continue; const r = el.getBoundingClientRect(); out.push([r.left - hb.left + r.width / 2, r.top - hb.top + r.height / 2, r.width + 8, r.height + 8]); }
+    this._cw = this.chips.el.offsetWidth; const lg = this.legend; this._lr = lg.offsetWidth && !this._lgLow ? lg.offsetLeft + lg.offsetWidth + 4 : 0; this._lb = lg.offsetTop + lg.offsetHeight;      // 시점 단추의 폭 · 범례의 오른쪽 끝
     return (this._uiR = out);
   }
 
@@ -7223,18 +7498,19 @@ class Balloon3D {
   snapshot() {
     const st = this.stage, r = st.renderer, pr0 = r.getPixelRatio(), pr = Math.max(pr0, Math.min(3, 1600 / Math.max(1, st.w)));
     const setPr = p => { r.setPixelRatio(p); r.setSize(st.w, st.h, false); };
-    this._place(); setPr(pr);
+    this._snap = true; this._place(); setPr(pr);
     let shot; try { shot = st.snapshot(); } finally { setPr(pr0); st.invalidate(); }
     const c = document.createElement('canvas'); c.width = shot.width; c.height = shot.height; const x = c.getContext('2d'), W = c.width, H = c.height, k = W / st.w;
     x.fillStyle = '#0b111b'; x.fillRect(0, 0, W, H);
     const g = x.createRadialGradient(W * .6, H * .36, 0, W * .6, H * .36, Math.max(W, H) * .72); g.addColorStop(0, '#1c2a42'); g.addColorStop(.55, '#111a27'); g.addColorStop(1, '#090e17'); x.fillStyle = g; x.fillRect(0, 0, W, H);
     x.drawImage(shot, 0, 0);
     if (!this.host.classList.contains('narrow')) {
-      const font = (wt, px) => `${wt} ${px * k}px 'Pretendard Variable',Pretendard,'Apple SD Gothic Neo','Malgun Gothic',sans-serif`; let y = 26 * k; const x0 = 16 * k;
+      const font = (wt, px) => `${wt} ${px * k}px 'Pretendard Variable',Pretendard,'Apple SD Gothic Neo','Malgun Gothic',sans-serif`; const x0 = 16 * k; let y = this._lgLow ? H - (this._legendRows().length * 46 - 12) * k : 26 * k;
       for (const [kind, t, t2] of this._legendRows()) {
         x.lineWidth = 1.4 * k;
         if (kind === 'stk') { x.fillStyle = B3.C.sticker; x.beginPath(); x.arc(x0 + 11 * k, y, 9 * k, 0, 7); x.fill(); x.fillStyle = B3.C.ink; x.font = font(800, 11); x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText('1', x0 + 11 * k, y + .5 * k); }
         else if (kind === 'tape') { x.fillStyle = B3.C.tape; x.fillRect(x0, y - 5 * k, 22 * k, 10 * k); x.fillStyle = B3.C.tapeInk; for (const [tx, th] of [[5, 5], [11, 3], [17, 5]]) x.fillRect(x0 + tx * k - .6 * k, y - 5 * k, 1.2 * k, th * k); }
+        else if (kind === 'line') { x.strokeStyle = B3.C.tape; x.lineWidth = 2.4 * k; x.setLineDash([6 * k, 4 * k]); x.beginPath(); x.moveTo(x0, y); x.lineTo(x0 + 22 * k, y); x.stroke(); x.setLineDash([]); }
         else if (kind === 'ghost') { x.strokeStyle = '#cfd8e3'; x.setLineDash([3 * k, 2.4 * k]); x.beginPath(); x.arc(x0 + 11 * k, y, 9 * k, 0, 7); x.stroke(); x.setLineDash([]); }
         else { x.strokeStyle = '#6fe0cf'; x.beginPath(); for (const gx of [7, 16]) { x.moveTo(x0 + gx * k, y - 9 * k); x.lineTo(x0 + gx * k, y + 9 * k); } for (const gy of [-6, 6]) { x.moveTo(x0, y + gy * k); x.lineTo(x0 + 22 * k, y + gy * k); } x.stroke(); }
         x.textAlign = 'left'; x.textBaseline = 'alphabetic'; x.fillStyle = '#e9eef5'; x.font = font(800, 13); x.fillText(t, x0 + 32 * k, y + 5 * k); x.fillStyle = '#b4c1cf'; x.font = font(500, 12); x.fillText(t2, x0 + 32 * k, y + 24 * k);
@@ -7371,33 +7647,36 @@ const MODEL_GX = (() => {
   return { six, fill: out };
 })();
 function modelSVG(p, k, o = {}) {
-  const sc = o.sc || 1.5, Rmm = MODEL_R0 * k, R = Rmm * sc, L = o.L || [248, 392], U = o.U || [752, 392], fs = o.fs || 15;
+  // v2.1: ×1.00에서도 작아 보이지 않게, ×2.00에서 두 그림이 서로 닿지 않고 제목·이름표 자리가 남는 가장 큰 크기로 그린다
+  const sc = o.sc || 1.9, gk = sc / 1.5, cy = o.narrow ? 322 : 340, Rmm = MODEL_R0 * k, R = Rmm * sc, L = o.L || [248, cy], U = o.U || [752, cy], fs = o.fs || 15;
+  const py = Math.min(cy + R + fs * 1.5 + 6, 620 - fs * .95 - 4);        // 거리 이름표: 그림 바로 아래, 화면 밖으로 나가지 않게
   let s = balloonFigSVG(p + 'b', L[0], L[1], Rmm, sc, { grid: true, sel: [1, 3], px: o.px || 1 });
   // 풍선의 ①–③ 사이(표면을 따라 잰 거리)
   s += `<g class="l-tape">${spokesSVG(L, R, Rmm, 1, o.px || 1, [3]).split('<!--PILLS-->')[0]}</g>`;
   const v13 = tapeRead(Rmm * 2, 1, 3);
-  s += pill(L[0], Math.min(L[1] + R + fs * 1.9, 604), `①–③ 사이 ${cm1(v13)} cm`, fs, 'val');
+  s += pill(L[0], py, `①–③ 사이 ${cm1(v13)} cm`, fs, 'val');
   // 우주의 한 부분
   s += `<defs><clipPath id="${p}-uc"><circle cx="${U[0]}" cy="${U[1]}" r="${f1(R)}"/></clipPath></defs>`;
   s += `<circle class="uni-disc" cx="${U[0]}" cy="${U[1]}" r="${f1(R)}" fill="url(#${p}-nowg)"/>`;
   let grid = '';
   const step = .35;   // 공동 좌표 격자(원 반지름 = 1)
   for (let m = -3; m <= 3; m++) { const v = m * step * R; grid += `M${f1(U[0] + v)} ${f1(U[1] - R)}V${f1(U[1] + R)}M${f1(U[0] - R)} ${f1(U[1] + v)}H${f1(U[0] + R)}`; }
-  s += `<g clip-path="url(#${p}-uc)">${starsSVG(DISC_STARS, R, R, U[0], U[1])}<path class="cgrid" d="${grid}" style="stroke-width:${f1(1.1 * k)}"/>`;
-  MODEL_GX.fill.forEach((c, i) => { s += gxUse(p, { type: i % 3 ? 'sp' : 'el', s: .75, rot: i * 47, tilt: .55 + (i % 4) * .1 }, U[0] + c.x * R, U[1] + c.y * R, 1.2); });
+  s += `<g clip-path="url(#${p}-uc)">${starsSVG(DISC_STARS, R, R, U[0], U[1])}<path class="cgrid" d="${grid}" style="stroke-width:${f1(1.1 * k * gk)}"/>`;
+  MODEL_GX.fill.forEach((c, i) => { s += gxUse(p, { type: i % 3 ? 'sp' : 'el', s: .75, rot: i * 47, tilt: .55 + (i % 4) * .1 }, U[0] + c.x * R, U[1] + c.y * R, 1.2 * gk); });
   const q = n => { const g = MODEL_GX.six[n - 1]; return [U[0] + g.x * R, U[1] + g.y * R]; };
   const a1 = q(1), a3 = q(3);
   s += `<path class="spoke" d="M${f1(a1[0])} ${f1(a1[1])}L${f1(a3[0])} ${f1(a3[1])}" style="stroke-width:2;stroke-dasharray:6 4"/>`;
-  MODEL_GX.six.forEach(g => { const c = q(g.n); s += gxUse(p, { type: 'sp', s: 1, rot: g.n * 61, tilt: .8 }, c[0], c[1], 1.25); s += `<text class="gx-n" x="${f1(c[0] + 14)}" y="${f1(c[1] - 11)}">${g.n}</text>`; });
+  MODEL_GX.six.forEach(g => { const c = q(g.n); s += gxUse(p, { type: 'sp', s: 1, rot: g.n * 61, tilt: .8 }, c[0], c[1], 1.25 * gk); });
   s += `</g><circle class="uni-rim" cx="${U[0]}" cy="${U[1]}" r="${f1(R)}"/>`;
-  s += pill(U[0], Math.min(U[1] + R + fs * 1.9, 604), `은하 ①–③ 사이 ×${k.toFixed(2)}`, fs, 'val');
+  MODEL_GX.six.forEach(g => { const c = q(g.n); s += `<text class="gx-n" x="${f1(c[0] + 14 * gk)}" y="${f1(c[1] - 11 * gk)}">${g.n}</text>`; });   // 번호는 원 밖에 써서 가장자리에서 잘리지 않게
+  s += pill(U[0], py, `은하 ①–③ 사이 ×${k.toFixed(2)}`, fs, 'val');
   // 제목과 짝짓기
   if (o.titles !== false) {
-    const ty = o.titleY || 58;
+    const ty = o.titleY || (o.narrow ? 58 : 52);
     s += `<text class="fig-h" x="${L[0]}" y="${ty}">풍선 모형</text><text class="fig-h" x="${U[0]}" y="${ty}">우주</text>`;
-    const rows = [['풍선 표면', '우주 공간'], ['붙임딱지', '은하'], ['풍선이 부푼다', '우주가 팽창한다']];
+    const rows = o.narrow ? [] : [['풍선 표면', '우주 공간'], ['붙임딱지', '은하'], ['풍선이 부푼다', '우주가 팽창한다']];   // 좁은 화면에서는 그림을 크게 보이고 짝짓기는 아래 설명에서 읽는다
     rows.forEach((r, i) => {
-      const y = ty + Math.max(30, fs * 1.25) + i * Math.max(28, fs * 1.1);
+      const y = ty + 28 + i * 26;
       s += `<text class="map-l" x="${f1(500 - 22)}" y="${y}">${r[0]}</text><path class="map-a" d="M${500 - 14} ${y - 5}H${500 + 14}M${500 + 8} ${y - 10}L${500 + 14} ${y - 5}L${500 + 8} ${y}M${500 - 8} ${y - 10}L${500 - 14} ${y - 5}L${500 - 8} ${y}"/><text class="map-r" x="${f1(500 + 22)}" y="${y}">${r[1]}</text>`;
     });
   }
@@ -7497,7 +7776,7 @@ class CosmosScene {
       else { const k = s.a / (s.a0 == null ? s.a : s.a0); rd = `<text class="h-big" x="${f1(rx)}" y="${f1(ry)}">${s.step === 1 ? '우리은하에서 본 모습' : `${GX_BY[s.ref].name || '이 은하'}에서 본 모습`}</text><text class="h-sub" x="${f1(rx)}" y="${f1(ly)}">은하 사이의 거리: 처음의 ${k.toFixed(2)}배</text>`; }
       this.read.innerHTML = rd + `<text class="fig-note" x="${f1(rx)}" y="${f1(vy + vh - 16 * Math.max(1, px * .7))}">은하의 크기와 거리는 실제 비율과 달라요</text>`;
     } else if (s.mode === 'model') {
-      this.main.innerHTML = modelSVG(p, s.k, { px: 1, fs });
+      this.main.innerHTML = modelSVG(p, s.k, { px: 1, fs, narrow: px > 1.5 });
       // 좁은 화면에서는 ‘풍선 모형’ 제목과 겹치므로 읽는 값을 빼고(같은 값이 손잡이 옆·상태 줄에 있다) 넓은 화면에서만 쓴다
       this.read.innerHTML = px > 1.5 ? '' : `<text class="h-big" x="${f1(rx)}" y="${f1(ry)}">×${s.k.toFixed(2)}</text><text class="h-sub" x="${f1(rx)}" y="${f1(ry + 30 * Math.max(1, px * .62))}">함께 부푼 정도</text>`;
     } else if (s.mode === 'bread') {
@@ -7626,7 +7905,7 @@ class BreadScene {
   fitText() { }
 }
 
-/* ───────────────────────── 문항: 객관식 12 · 탐구 질문 3 · 원리 카드 4 ─────────────────────────
+/* ───────────────────────── 문항: 확인 문제 12 · 탐구 질문 3 · 원리 카드 4 ─────────────────────────
    교육과정 [9과15-03] 해설대로 적색 편이·허블 법칙·가속 팽창은 다루지 않는다. 문항 값은 실험대 모형(data.js)과 같다. */
 
 /* 표 그림(테마 토큰을 쓰는 DOM) */
@@ -7709,7 +7988,7 @@ const INQ = [
   },
 ];
 /* v1.2: 탐구 질문은 3문항(핵심 개념 · 실험대에서 바로 확인 · 겹치지 않게). 뺀 두 문항(건포도 빵 모형 · 팽창하는 우주의 과거)은
-   이전 Html/src_v1.1_클라우드수정후_2026-11-03/quiz.js에 그대로 있다. 건포도 빵은 ‘우주 팽창’ 4단계의 ‘건포도 빵’ 보기로, 우주의 과거는 5단계·객관식 10·11번으로 다룬다. */
+   이전 Html/src_v1.1_클라우드수정후_2026-11-03/quiz.js에 그대로 있다. 건포도 빵은 ‘우주 팽창’ 4단계의 ‘건포도 빵’ 보기로, 우주의 과거는 5단계·확인 문제 10·11번으로 다룬다. */
 
 /* 원리 카드 그림 */
 function theoryFig(kind) {
@@ -7737,6 +8016,260 @@ const THEORY = [
   { id: 'bang', k: '대폭발', title: '대폭발과 팽창하는 우주', fig: 'history', def: '우주는 약 138억 년 전 온도와 밀도가 매우 높은 한 점에서 대폭발이 일어나 시작되었고, 지금도 팽창하고 있어요.', body: ['이처럼 우주가 한 점에서 대폭발로 시작해 계속 팽창해 지금의 우주가 되었다는 이론을 대폭발 우주론이라고 해요.', '과거로 갈수록 우주는 작았고 은하 사이의 거리는 가까웠어요.', '같은 물질이 좁은 공간에 모여 있었으므로 밀도와 온도가 높았어요.', '처음 수억 년 동안에는 은하가 아직 만들어지지 않았어요.'], more: { h: '‘빅뱅’이라는 이름', t: '대폭발을 영어로 빅뱅(Big Bang)이라고 해요. 이 이름은 대폭발 우주론에 반대하던 영국의 과학자 호일이 처음 쓴 말인데, 그 뒤 널리 쓰이게 되었어요.' }, link: ['cosmos', 4] },
 ];
 
+/* ───────────────────────── 예상하고 부풀리기 (v2.1) — 풍선 실험 화면 안의 놀이 ─────────────────────────
+   세 문제를 ‘예상 고르기 → 직접 부풀리기 → 잰 거리와 견주기’로 푼다. 시간 제한·감점이 없고 언제든 그만둘 수 있다.
+   그림과 펌프는 풍선 실험의 BalloonScene·Balloon3D를 그대로 쓰고 상태 B만 놀이용으로 바꿔 끼운다. 끝나거나 그만두면 원래 B를 되돌리므로 하던 실험과 기록표가 그대로 남는다.
+   붙임딱지 ①②③의 자리는 문제마다 바뀐다. 다른 화면(우주 팽창·탐구 질문·원리 카드)도 같은 STICKERS를 읽으므로 풍선 실험 화면을 떠날 때는 원래 자리로 되돌린다(playHide).
+   놀이용 상태에만 있는 값: only(보이는 붙임딱지) · pairs(함께 재는 쌍) · hot(눈여겨볼 쌍) · Dmax(멈출 지름) · lockR(구도의 기준 반지름) · hold(펌프 잠금) · lock(붙임딱지 누르기 잠금) */
+/* 지름 12 cm에서 세 붙임딱지 사이의 거리(mm). 4의 배수라서 1.5배·1.75배·2배로 불어도 0.1 cm 단위로 딱 떨어진다 */
+const PLAY_TRI = [[36, 60, 80], [40, 60, 84], [40, 64, 84], [40, 56, 76], [36, 56, 76], [40, 64, 88], [40, 60, 80], [36, 56, 72]];
+const PLAY_PAIRS = [[1, 2], [2, 3], [1, 3]];
+const PLAY_HOME = STICKERS.slice(0, 3).map(t => [t.az, t.el]);
+const PLAY_TIMES = { 1: '1배(그대로)', 1.5: '1.5배', 2: '2배', 3: '3배' };
+const PLAY_SEEN = { far: '둘 다 멀어져요', near: '하나는 가까워져요', same: '둘 다 그대로예요' };
+let PG = null;                  // 놀이 중일 때만: { i 문제 번호, ph 단계(guess·do·see·end), R 문제별 기록, q 지금 문제, s 놀이용 상태, B0 원래 상태, first 처음 하는 놀이인가 }
+let playCount = 0;
+const playPick = a => a[Math.floor(Math.random() * a.length)];
+const playMix = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+
+/* ── 붙임딱지 자리 ── */
+/* 벡터 v를 축 k(단위 벡터) 둘레로 th만큼 돌린다 */
+function playTurn(v, k, th) { const c = Math.cos(th), s = Math.sin(th), d = dot3(k, v) * (1 - c), x = cross3(k, v); return v.map((a, i) => a * c + x[i] * s + k[i] * d); }
+/* 앞에서 잘 보이고 풍선 목을 피한 자리 세 곳. 세 변은 PLAY_TRI 가운데 하나(구면 위의 삼각형)이고 방향·번호는 그때그때 다르다 */
+function playPlace(D1) {
+  const neck = D => { const C = bodyCenter(D); return norm3([X_NZ - C[0], PUMP_R - C[1], 0]); }, necks = [neck(D_SMALL), neck(D1)];
+  for (let t = 0; t < 3000; t++) {
+    const [a, b, c] = playPick(PLAY_TRI).map(mm => mm / (D_SMALL / 2)), A = Math.acos(clamp((Math.cos(a) - Math.cos(b) * Math.cos(c)) / (Math.sin(b) * Math.sin(c)), -1, 1)), flip = Math.random() < .5 ? -1 : 1;
+    const P = [[0, 0, 1], [Math.sin(c), 0, Math.cos(c)], [Math.sin(b) * Math.cos(A), flip * Math.sin(b) * Math.sin(A), Math.cos(b)]];
+    const g = norm3([0, 1, 2].map(i => P[0][i] + P[1][i] + P[2][i])), to = dirOf(-4 + 20 * Math.random(), -2 + 22 * Math.random()), k = norm3(cross3(g, to)), an = angOf(g, to), spin = Math.random() * Math.PI * 2;
+    const V = P.map(p => norm3(playTurn(playTurn(p, k, an), to, spin)));
+    if (V.every(u => u[2] > .56 && u[1] > -.52 && u[1] < .82 && Math.atan2(u[0], u[2]) > -.87 && necks.every(n => dot3(u, n) < .66))) return playMix(V);
+  }
+  return PLAY_HOME.map(p => dirOf(...p));
+}
+/* ①②③의 자리를 바꾼다(null이면 원래 자리). 두 그림이 같은 배열을 읽으므로 값만 제자리에서 바꾼다 */
+function playSpots(V) {
+  for (let i = 0; i < 3; i++) {
+    const t = STICKERS[i], u = V ? V[i] : dirOf(...PLAY_HOME[i]);
+    [t.az, t.el] = V ? [Math.atan2(u[0], u[2]) * 180 / Math.PI, Math.asin(clamp(u[1], -1, 1)) * 180 / Math.PI] : PLAY_HOME[i];
+    t.u[0] = u[0]; t.u[1] = u[1]; t.u[2] = u[2];
+  }
+}
+
+/* ── 문제 만들기 ── */
+function playDeal() {
+  const i = PG.i, fresh = PG.first && !PG.R[i].tries, k = i === 1 ? (fresh ? 2 : playPick([1.5, 2])) : playPick([1.5, 1.75, 2]), q = PG.q = { i, k, D1: D_SMALL * k, pick: null, ok: false };
+  playSpots(q.spots = playPlace(q.D1));
+  if (i === 0) { q.opts = playMix(PLAY_PAIRS); q.best = PLAY_PAIRS.slice().sort((a, b) => playGrow(q, b) - playGrow(q, a))[0]; }
+  else if (i === 1) { const p = fresh ? [[1, 2], [1, 3]] : playMix(PLAY_PAIRS); q.A = p[0]; q.B = p[1]; q.opts = [1, 1.5, 2, 3]; }
+  else { q.ref = playPick([1, 2, 3]); q.opts = playMix(['far', 'near', 'same']); q.seen = []; }
+  PG.ph = 'guess';
+  B = PG.s = { D: D_SMALL, pair: [1, 2], mode: i === 2 ? 'all' : 'pairs', ref: q.ref || 1, grid: false, ghost: false, ghostD: D_SMALL, out: OUT_MAX, pend: null, pumped: true,
+    only: [1, 2, 3], pairs: PLAY_PAIRS, hot: i === 1 ? q.B : null, Dmax: q.D1, lockR: q.D1 / 20, hold: true, lock: true };
+}
+const playLen = (q, p) => [tapeRead(D_SMALL, ...p), tapeRead(q.D1, ...p)];
+const playGrow = (q, p) => { const [a, b] = playLen(q, p); return b - a; };
+const playOthers = n => [1, 2, 3].filter(m => m !== n);
+function playRight(q) {
+  const o = q.opts[q.pick];
+  if (q.i === 0) return samePair(o, q.best);
+  if (q.i === 1) { const [a, b] = playLen(q, q.B); return Math.abs(b / a - o) < 1e-6; }
+  return o === (playOthers(q.ref).every(n => playGrow(q, [q.ref, n]) > 0) ? 'far' : 'same');
+}
+
+/* ── 글 ── */
+const playK = k => `${k}배`;
+const playPlain = h => h.replace(/<span class="nb"[^>]*>(\d)<\/span>/g, (m, n) => nc(+n)).replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim();
+function playOpt(q, o) { return q.i === 0 ? `${pairH(...o)} 사이` : q.i === 1 ? PLAY_TIMES[o] : PLAY_SEEN[o]; }
+function playAsk(q) {
+  if (q.i === 0) return `풍선을 지름 ${cm1(q.D1)} cm까지 부풀리면 <b>가장 많이 늘어날 거리</b>는 어디일까요?`;
+  if (q.i === 1) return `${pairH(...q.A)} 사이가 <b>${playK(q.k)}</b>가 될 때까지 부풀리면 ${pairH(...q.B)} 사이는 몇 배가 될까요?`;
+  const [a, b] = playOthers(q.ref);
+  return `${nb(q.ref)} 붙임딱지에 서서 본다고 생각해 보세요. 풍선을 부풀리면 ${nb(a)}${jn(a, '과/와')} ${nb(b)}${jn(b, '은/는')} <b>어떻게 될까요?</b>`;
+}
+function playTask(q) {
+  if (q.i !== 1) return `풍선을 <b>지름 ${cm1(q.D1)} cm</b>까지 부풀려 확인해요`;
+  const [a, b] = playLen(q, q.A);
+  return `${pairH(...q.A)} 사이가 <b>${playK(q.k)}</b>(${cm1(a)} → ${cm1(b)} cm)가 될 때까지 부풀려 확인해요`;
+}
+function playWhy(q) {
+  const o = q.opts[q.pick], k = playK(q.k);
+  if (q.i === 0) return q.ok ? `모든 거리가 똑같이 ${k}가 되니까, 처음에 가장 멀었던 ${pairH(...q.best)} 사이가 가장 많이 늘어나요.`
+    : `${pairH(...o)} 사이도 똑같이 ${k}가 되었지만, 처음 거리가 더 짧아서 늘어난 길이는 ${pairH(...q.best)} 사이보다 짧아요.`;
+  if (q.i === 1) return q.ok ? `풍선 표면이 고르게 늘어나니까, 처음 거리가 달라도 모두 똑같이 ${k}가 돼요.`
+    : o === 1 ? `붙임딱지는 표면 위 제자리에 있지만 그 사이의 표면이 늘어나니까, ${pairH(...q.B)} 사이도 ${k}가 돼요.`
+      : `풍선 표면은 어디나 고르게 늘어나니까, ${pairH(...q.B)} 사이만 더 늘거나 덜 늘지 않고 똑같이 ${k}가 돼요.`;
+  return q.ok ? '붙임딱지 사이의 표면이 늘어나니까, 어느 쪽에 있는 붙임딱지든 모두 멀어져요.'
+    : o === 'near' ? '풍선 표면은 어디나 늘어나니까, 가까워지는 붙임딱지는 없고 둘 다 멀어져요.'
+      : '붙임딱지는 표면 위 제자리에 있어도 그 사이의 표면이 늘어나니까, 거리는 둘 다 멀어져요.';
+}
+/* 처음 거리와 늘어난 길이를 이어 붙인 막대 */
+function playBars(q) {
+  const rows = PLAY_PAIRS.map(p => { const [a, b] = playLen(q, p); return { p, a, b }; }), mx = Math.max(...rows.map(r => r.b));
+  const bar = (a, b) => `<div class="pb" aria-hidden="true"><i style="width:${(a / mx * 100).toFixed(1)}%"></i>${b > a ? `<i class="g" style="width:${((b - a) / mx * 100).toFixed(1)}%"></i>` : ''}</div>`;
+  return `<ul class="play-bars" aria-label="처음 거리와 늘어난 길이">${rows.map(r => `<li${q.i === 0 && samePair(r.p, q.best) ? ' class="best"' : ''}><div class="pb-t"><span>${pairH(...r.p)}</span><span>${cm1(r.a)} → <b>${cm1(r.b)}</b> cm</span><b class="pb-d">${q.i === 0 ? `+${cm1(r.b - r.a)} cm` : playK(+(r.b / r.a).toFixed(2))}</b></div>${bar(r.a, r.b)}</li>`).join('')}
+    ${q.i === 1 ? `<li><div class="pb-t"><span>붙임딱지 지름</span><span>${cm1(STICKER_D)} → <b>${cm1(STICKER_D)}</b> cm</span><b class="pb-d">그대로</b></div>${bar(STICKER_D, STICKER_D)}</li>` : ''}</ul>
+    <p class="play-lg"><i></i>처음 거리<i class="g"></i>늘어난 길이</p>${q.i === 1 ? '<p class="help">거리는 늘어나도 붙임딱지는 커지지 않아요. 우주가 팽창할 때 은하 자체가 커지지 않는 것과 같아요.</p>' : ''}`;
+}
+/* 셋째 문제: 기준마다 잰 결과를 쌓아 보여 준다 */
+function playSeen(q) {
+  return q.seen.map(r => `<li><span class="pr-k">${nb(r)}에서 보면</span>${playOthers(r).map(n => { const [a, b] = playLen(q, [r, n]); return `<span class="pr-v">${nb(n)} ${cm1(a)} → <b>${cm1(b)}</b> cm</span>`; }).join('')}<span class="pr-r">둘 다 멀어졌어요</span></li>`).join('');
+}
+function playSeenNote(q) {
+  return q.seen.length < 2 ? '이번에는 다른 붙임딱지를 기준으로 골라 보세요. 거기에서 보아도 모두 멀어질까요?' : `어느 붙임딱지에서 보아도 다른 붙임딱지가 모두 멀어졌어요. 그래서 팽창의 중심이라고 할 붙임딱지는 없어요.`;
+}
+
+/* ── 화면 ── */
+function buildPlay() {
+  const s = PG.s, q = PG.q;
+  playSpots(q.spots); B = s; if (b3) b3.s = s;                              // 다른 화면에 갔다 돌아온 때에도 하던 문제를 그대로 잇는다
+  if (PG.ph === 'see' || PG.ph === 'end') s.D = q.D1;
+  $('#main').innerHTML = labShell('bench', { cls: 'lab-predict', title: '예상하고 부풀리기', goal: '예상을 고르고, 풍선을 직접 부풀려, 잰 거리와 견주어 봐요. 모두 세 문제예요.', tools: viewSegHTML(), panel: '', foot: ' ', panelLabel: '문제와 결과' });
+  $('#stage').innerHTML = '<div class="stage-flat" id="stageFlat"></div><div class="play-glow" id="playGlow" aria-hidden="true" hidden></div>';
+  const sc = cur.scene = new BalloonScene($('#stageFlat'), { state: s, prefix: 'bn', onChange: why => onBench(why), onRender: () => { if (b3 && b3.on) b3.sync(); } });
+  sc.paused = benchView === '3d' && can3d;
+  sc.build();
+  applyBenchView(); if (b3 && b3.on) b3.goView('front', 0);
+  playDraw(false);
+  if (PG.ph === 'do' && s.D >= s.Dmax - 1e-6) PG.wait = setTimeout(playSee, 400);
+}
+/* 문제 카드(오른쪽 칸)와 아래 단추를 지금 단계에 맞게 다시 그린다. 무대는 그대로 둔다(손잡이를 끌던 중이어도 끊기지 않게) */
+function playDraw(move = true) {
+  const { i, ph, q } = PG, end = ph === 'end'; PG.t = performance.now();
+  const top = `<div class="play-k"><span class="play-dots" aria-hidden="true">${[0, 1, 2].map(j => `<i class="${end || j < i ? 'ok' : j === i ? 'on' : ''}"></i>`).join('')}</span><span>${end ? '세 문제를 마쳤어요' : `문제 ${i + 1} / 3`}</span><button class="linkbtn" id="playQuit">${end ? icon('chevL') : icon('x')}${end ? '풍선 실험으로' : '그만두기'}</button></div>`;
+  const title = t => `<h2 class="play-q" id="playQ" tabindex="-1">${t}</h2>`;
+  let h = '', foot = '', st = '';
+  if (ph === 'guess') {
+    h = `${i === 0 ? '<p class="help play-how">예상을 고르고, 풍선을 직접 부풀려 확인해요. 모두 세 문제예요.</p>' : ''}${title(playAsk(q))}<ul class="opts play-opts">${q.opts.map((o, j) => `<li><button class="opt" data-pick="${j}" aria-pressed="${q.pick === j}"><span class="on">${icon('check')}</span><span class="ot">${playOpt(q, o)}${i === 0 ? ` <small>처음 ${cm1(tapeRead(D_SMALL, ...o))} cm</small>` : ''}</span></button></li>`).join('')}</ul>`;
+    foot = `<button class="btn primary" id="playGo" ${q.pick == null ? 'disabled' : ''}>이 예상으로 부풀려 보기</button>`;
+    st = `지금은 지름 <b class="num">${cm1(D_SMALL)} cm</b> 풍선이에요. 점선 옆의 수는 붙임딱지 중심 사이를 표면을 따라 잰 거리(cm)예요.`;
+  } else if (ph === 'do') {
+    h = `${title(playTask(q))}<p class="play-mine"><span>내 예상</span><b>${playOpt(q, q.opts[q.pick])}</b></p>
+      <div class="play-gauge" id="playGauge" role="progressbar" aria-label="${i === 1 ? '목표 거리까지' : '목표 지름까지'}" aria-valuemin="0" aria-valuemax="100"><i></i></div>
+      <p class="play-gv"><span>${i === 1 ? `${pairH(...q.A)} 사이` : '풍선 지름'}</span><b class="num" id="playGv"></b><span class="num">/ ${i === 1 ? cm1(playLen(q, q.A)[1]) : cm1(q.D1)} cm</span></p>
+      <p class="help">‘공기 넣기’를 누르고 있으면 공기가 계속 들어가요.<span class="play-grip"> 펌프 손잡이를 끌어서 밀어도 돼요.</span></p>`;
+    foot = `<button class="btn primary" id="airBtn" title="누르고 있으면 계속 펌프질해요">${icon('air')}공기 넣기</button>`;
+    st = '풍선을 부풀리는 동안 붙임딱지 사이의 거리가 어떻게 달라지는지 보세요. 정한 크기가 되면 저절로 멈춰요.';
+  } else if (ph === 'see') {
+    const o = q.opts[q.pick], res = i === 0 ? `${pairH(...q.best)} 사이` : i === 1 ? playK(+(playLen(q, q.B)[1] / playLen(q, q.B)[0]).toFixed(2)) : '둘 다 멀어졌어요';
+    h = `${title(q.ok ? '<b>예상이 맞았어요</b>' : '<b>예상과 달라요</b>')}<div class="play-cmp"><div class="${q.ok ? 'ok' : 'no'}"><span class="k">내 예상</span><b>${playOpt(q, o)}</b></div><div><span class="k">잰 결과${i === 0 ? ' · 가장 많이 늘어난 거리' : i === 1 ? ` · ${pairH(...q.B)} 사이` : ''}</span><b>${res}</b></div></div>
+      <p class="play-why">${icon('bulb')}<span>${playWhy(q)}</span></p>${i < 2 ? playBars(q) : `<ul class="play-refs" id="playSeen">${playSeen(q)}</ul>
+      <div class="pg-row play-refrow"><span class="pg-title">기준 바꾸기</span><div class="chips" id="playRefs">${[1, 2, 3].map(n => `<button class="chip nbchip" data-pref="${n}" aria-pressed="${B.ref === n}" aria-label="기준 ${nc(n)}">${nb(n)}</button>`).join('')}</div></div><p class="help" id="playSeenNote" aria-live="polite">${playSeenNote(q)}</p>`}`;
+    const again = c => `<button class="btn${c}" id="playAgain">${icon('reset')}한 번 더 해 보기</button>`, next = c => `<button class="btn${c}" id="playNext" ${i === 2 && q.seen.length < 2 ? 'disabled' : ''}>${i < 2 ? '다음 문제' : '놀이 마치기'}${icon('chev')}</button>`;
+    foot = q.ok || i === 2 ? again('') + next(' primary') : next('') + again(' primary');
+    st = i < 2 ? `지름 <b class="num">${cm1(D_SMALL)} cm → ${cm1(q.D1)} cm</b>. 세 거리가 모두 ${playK(q.k)}가 되었어요.` : '기준을 바꾸면 풍선을 처음 크기에서 다시 부풀려 보여 줘요. 풍선의 붙임딱지를 눌러도 돼요.';
+  } else {
+    const n = PG.R.filter(r => r.first).length, T = ['가장 많이 늘어날 거리', '거리가 몇 배가 될까', '다른 붙임딱지에서 본 모습'];
+    h = `${title('<b>우주도 이렇게 팽창해요</b>')}<p class="play-end">우주가 팽창하면 은하 사이의 거리가 멀어지고, 멀리 있는 은하일수록 더 빨리 멀어져요. 어느 은하에서 보아도 마찬가지라서 우주에는 특별한 중심이 없어요.</p>
+      <p class="help">풍선 모형에서는 풍선의 <b>표면</b>만 우주 공간을 나타내요. 풍선 속 한가운데가 우주의 중심이라는 뜻은 아니에요.</p>
+      <p class="play-sum">한 번에 맞힌 예상 <b class="num">${n}</b> / 3</p><ul class="play-list">${PG.R.map((r, j) => `<li class="${r.first ? 'ok' : r.last ? 're' : 'no'}"><span class="pk">${r.first ? icon('check') : r.last ? icon('undo') : icon('x')}</span><span>${T[j]}</span><b>${r.first ? '한 번에 맞힘' : r.last ? '다시 해서 맞힘' : '예상과 달랐음'}</b></li>`).join('')}</ul>`;
+    foot = `<button class="btn" id="playRestart">${icon('reset')}다시 하기</button><button class="btn primary" id="playCosmos">우주 팽창 화면으로${icon('chev')}</button>`;
+    st = '붙임딱지를 은하로, 풍선 표면을 우주 공간으로 바꾸어 생각해 보세요.';
+  }
+  setHTML('#panelScroll', `<div class="play" data-ph="${ph}">${top}${h}</div>`); setHTML('#panelFoot', foot); setHTML('#status', st);
+  $('.lab').dataset.ph = ph; if (b3) b3._uiR = null;                       // 단계에 따라 무대 안 안내가 있다 없다 하므로 이름표가 피할 자리를 다시 잰다
+  if (ph === 'do') playGauge();
+  $('#panelScroll').scrollTop = 0;
+  if (move) playTop(!REDUCED);
+}
+/* 읽는 차례를 새 카드의 처음으로(Enter를 누르고 있어도 다음 단계로 넘어가지 않는다). 좁은 화면에서는 풍선과 문제가 함께 보이는 자리로 넘긴다 */
+function playTop(smooth) {
+  $('#playQ').focus({ preventScroll: true });
+  if (matchMedia('(max-width:860px)').matches) $('.lab-grid').scrollIntoView({ block: 'start', behavior: smooth ? 'smooth' : 'auto' });
+}
+function playGauge() {
+  const q = PG.q, g = $('#playGauge'); if (!g) return;
+  const [a, b, v] = q.i === 1 ? [...playLen(q, q.A), tapeRead(B.D, ...q.A)] : [D_SMALL, q.D1, B.D], k = clamp((v - a) / (b - a), 0, 1);
+  g.firstElementChild.style.width = (k * 100).toFixed(1) + '%'; g.setAttribute('aria-valuenow', Math.round(k * 100)); setText('#playGv', cm1(v));
+}
+
+/* ── 진행 ── */
+function playStart() {
+  if (PG) return;
+  if (cur.scene && cur.scene.stop) cur.scene.stop(); clearAir();
+  B.pend = null; B.out = OUT_MAX;
+  PG = { i: 0, ph: 'guess', R: [0, 1, 2].map(() => ({ tries: 0, first: null, last: null })), q: null, s: null, B0: B, first: playCount++ === 0, t: 0, wait: 0, gt: 0, ht: 0 };
+  playDeal(); go('bench'); playTop(false);
+  announce('예상하고 부풀리기를 시작해요. 문제 1');
+}
+/* 새 문제를 같은 무대에 놓는다 */
+function playPut() {
+  const sc = cur.scene; sc.stop(); sc.s = B; sc.maxWarned = false; sc.render();
+  if (b3) { b3.s = B; if (b3.on) { b3.sync(true); b3.goView('front', 0); } }
+  playDraw();
+}
+/* 정한 크기에 이르렀다 → 예상과 견준다 */
+function playSee() {
+  if (!PG || PG.ph !== 'do' || !cur.scene) return;
+  const q = PG.q, r = PG.R[PG.i]; PG.wait = 0;
+  B.D = B.Dmax; B.hold = true; q.ok = playRight(q);
+  r.tries++; if (r.first == null) r.first = q.ok; r.last = q.ok;
+  PG.ph = 'see';
+  if (q.i === 0) B.hot = q.best;
+  if (q.i === 2) { q.seen = [q.ref]; B.lock = false; }
+  cur.scene.render(); if (q.ok) playGlow();
+  playDraw();
+  announce(`${q.ok ? '예상이 맞았어요.' : '예상과 달라요.'} ${playPlain(playWhy(q))}`);
+}
+/* 셋째 문제: 고른 붙임딱지를 기준으로 처음 크기에서 다시 부풀려 보인다 */
+function playRef(n) {
+  if (PG.ph !== 'see' || PG.i !== 2) return;
+  const sc = cur.scene; sc.stop(); B.ref = n; B.D = D_SMALL; PG.run = n;
+  $$('#playRefs .chip').forEach(c => c.setAttribute('aria-pressed', String(+c.dataset.pref === n)));
+  sc.render(); sc.setD(PG.q.D1, true);
+}
+/* 맞혔을 때: 풍선 자리에서 빛이 한 번 번진다 */
+function playGlow() {
+  const g = $('#playGlow'), b = b3 && b3.on ? b3.ball() : cur.scene.ball(); if (!g || !b) return;
+  g.style.cssText = `left:${b.x.toFixed(1)}px;top:${b.y.toFixed(1)}px;width:${(b.r * 2).toFixed(1)}px;height:${(b.r * 2).toFixed(1)}px`;
+  g.hidden = false; g.classList.remove('go'); void g.offsetWidth; g.classList.add('go');
+  if (b3 && b3.on) b3.flash();
+  clearTimeout(PG.gt); PG.gt = setTimeout(() => { g.hidden = true; }, 1300);
+}
+/* 무대에서 온 소식(onBench가 넘겨준다) */
+function playOn(why) {
+  if (why === 'hold') {
+    const now = performance.now(); if (PG.ph !== 'guess' || now - PG.ht < 2600) return; PG.ht = now;
+    toast(PG.q.pick == null ? '먼저 예상을 하나 골라 보세요.' : '‘이 예상으로 부풀려 보기’를 누르면 펌프를 쓸 수 있어요.'); return;
+  }
+  if (PG.ph === 'do') { playGauge(); if (B.D >= B.Dmax - 1e-6 && !PG.wait) { clearAir(); PG.wait = setTimeout(playSee, REDUCED ? 250 : 750); } return; }
+  if (why === 'pick') return playRef(B.ref);
+  if (why === 'size' && PG.run) {
+    const q = PG.q, n = PG.run; PG.run = 0; if (!q.seen.includes(n)) q.seen.push(n);
+    setHTML('#playSeen', playSeen(q)); setHTML('#playSeenNote', playSeenNote(q)); const b = $('#playNext'); if (b) b.disabled = q.seen.length < 2;
+  }
+}
+function playClick(t, id, e) {
+  if (id === 'playQuit') { playStop(); go('bench'); $('#playStart').focus({ preventScroll: true }); announce('풍선 실험으로 돌아왔어요. 하던 실험과 기록은 그대로예요.'); return true; }
+  const mine = t.dataset.pick != null || t.dataset.pref || /^play/.test(id); if (!mine) return false;
+  if (e.detail && performance.now() - PG.t < 450) return true;               // 단계가 막 바뀐 때 이어서 눌린 것은 버린다(공기 넣기를 연달아 누르다 결과를 지나치지 않게)
+  const q = PG.q;
+  if (t.dataset.pick != null) {
+    q.pick = +t.dataset.pick; $$('.play-opts .opt').forEach((b, j) => b.setAttribute('aria-pressed', String(j === q.pick))); $('#playGo').disabled = false;
+    if (q.i === 0) { B.hot = q.opts[q.pick]; cur.scene.render(); }            // 고른 거리를 풍선 위에서도 굵게
+  } else if (id === 'playGo' && q.pick != null) { PG.ph = 'do'; B.hold = false; B.pumped = false; cur.scene.render(); playDraw(); }
+  else if (id === 'playAgain') { playDeal(); playPut(); }
+  else if (id === 'playNext') { if (PG.i < 2) { PG.i++; playDeal(); playPut(); } else playEnd(); }
+  else if (id === 'playRestart') { playStop(); playStart(); }
+  else if (id === 'playCosmos') { playStop(); go('cosmos'); $('#main').focus({ preventScroll: true }); }
+  else if (t.dataset.pref) playRef(+t.dataset.pref);
+  return true;
+}
+function playEnd() {
+  cur.scene.stop(); B.D = B.Dmax; B.lock = true; PG.run = 0; PG.ph = 'end'; cur.scene.render(); playGlow(); playDraw();
+  announce(`세 문제를 마쳤어요. 한 번에 맞힌 예상 ${PG.R.filter(r => r.first).length}개.`);
+  if (window.UnitNav && UnitNav.stamp) UnitNav.stamp(LAB_ID);
+}
+/* 놀이를 끝내고 하던 풍선 실험(상태·붙임딱지 자리)을 그대로 되돌린다 */
+function playStop() { if (!PG) return; clearTimeout(PG.wait); clearAir(); if (cur.scene && cur.scene.stop) cur.scene.stop(); playSpots(null); B = PG.B0; if (b3) b3.s = B; PG = null; }
+/* 다른 화면으로 갈 때: 원래 상태와 자리로 되돌려 두고 놀이는 기억해 둔다(다 마친 놀이는 끝낸다) */
+function playHide() { if (!PG) return; if (PG.ph === 'end') { playStop(); return; } clearTimeout(PG.wait); PG.wait = 0; PG.run = 0; playSpots(null); B = PG.B0; if (b3) b3.s = B; }
+/* 결과 저장 그림에 적을 줄 */
+function playLines() {
+  const { i, q } = PG, on = B.D > D_SMALL + .5, d = p => `${pairName(...p)} ${cm1(tapeRead(D_SMALL, ...p))}${on ? `→${cm1(tapeRead(B.D, ...p))}` : ''}`;
+  return { cond: `문제 ${i + 1} · 풍선 지름 ${on ? `${cm1(D_SMALL)}→` : ''}${cm1(B.D)} cm${B.mode === 'all' ? ` · 기준 붙임딱지 ${nc(B.ref)}` : ''}`, state: `붙임딱지 사이의 거리 ${PLAY_PAIRS.map(d).join(' · ')} cm${q.pick != null ? ` · 내 예상: ${playPlain(playOpt(q, q.opts[q.pick]))}` : ''}` };
+}
+
 /* ───────────────────────── 앱: 화면 · 기록 · 문항 · 결과 저장 ───────────────────────── */
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
@@ -7755,7 +8288,7 @@ const store = {
 const BENCH0 = () => ({ D: D_SMALL, pair: [1, 2], mode: 'tape', ref: 1, grid: false, ghost: false, ghostD: D_SMALL, out: OUT_MAX, pend: null, pumped: false });
 const COSMOS0 = () => ({ step: 0, ref: 'mw', k: 1, t: T0, model: 'balloon', bk: 1 });   // model·bk: 4단계 보기(풍선 모형 | 건포도 빵)와 반죽이 부푼 정도
 const S = Object.assign({ screen: 'bench' }, store.get('ui', {}));
-const B = Object.assign(BENCH0(), store.get('bench', {}));
+let B = Object.assign(BENCH0(), store.get('bench', {}));               // let: ‘예상하고 부풀리기’를 하는 동안 놀이용 상태로 바꿔 끼웠다가 되돌린다(predict.js)
 B.pend = null;
 const CZ = Object.assign(COSMOS0(), store.get('cosmos', {}));
 let recs = store.get('recs', []);
@@ -7772,7 +8305,7 @@ let b3 = null;   // Balloon3D — 한 번 만들어 풍선 실험 화면에 다�
 const minis = {};
 let freshKey = null, foundOnce = false;
 function saveUI() { store.set('ui', S); }
-function saveBench() { const { D, pair, mode, ref, grid, ghost, pumped } = B; store.set('bench', { D, pair, mode, ref, grid, ghost, pumped, out: OUT_MAX }); }
+function saveBench() { if (PG) return; const { D, pair, mode, ref, grid, ghost, pumped } = B; store.set('bench', { D, pair, mode, ref, grid, ghost, pumped, out: OUT_MAX }); }
 /* 처음 크기 겹쳐 보기의 기준: 기록 중 가장 작은 지름, 기록이 없으면 12 cm */
 function ghostD() { return recs.length ? Math.min(...recs.map(r => r.D)) : D_SMALL; }
 function saveCosmos() { store.set('cosmos', { step: CZ.step, ref: CZ.ref, k: CZ.k, t: CZ.t, model: CZ.model, bk: CZ.bk }); }
@@ -7809,7 +8342,7 @@ function toggleFull() {
   const d = document;
   if (d.fullscreenElement) { d.exitFullscreen && d.exitFullscreen(); return; }
   const r = d.documentElement;
-  if (!r.requestFullscreen || d.fullscreenEnabled === false) { toast('이 브라우저에서는 전체화면을 지원하지 않습니다. 브라우저의 화면 확대 기능을 써 주세요.', { error: true }); return; }
+  if (!r.requestFullscreen || d.fullscreenEnabled === false) { toast('이 브라우저에서는 전체화면을 쓸 수 없어요. 브라우저의 화면 확대 기능을 써 보세요.', { error: true }); return; }
   r.requestFullscreen().catch(() => toast('전체화면으로 바꾸지 못했어요. 다시 눌러 보세요.', { error: true }));
 }
 function syncFull() {
@@ -7824,7 +8357,7 @@ function syncFull() {
 const SCREENS = [
   { id: 'bench', label: '풍선 실험', short: '실험', icon: 'navBalloon', title: '풍선으로 알아보는 우주 팽창', goal: '펌프로 풍선을 불면서 붙임딱지 사이의 거리를 줄자로 재고 기록해요' },
   { id: 'cosmos', label: '우주 팽창', short: '우주', icon: 'navCosmos', title: '우주 팽창 알아보기', goal: '' },
-  { id: 'quiz', label: '객관식 문제', short: '문제', icon: 'navQuiz', title: '객관식 문제' },
+  { id: 'quiz', label: '확인 문제', short: '문제', icon: 'navQuiz', title: '확인 문제' },
   { id: 'inq', label: '탐구 질문', short: '질문', icon: 'navInq', title: '탐구 질문' },
 ];
 const SCREEN_BY = Object.fromEntries(SCREENS.map(s => [s.id, s]));
@@ -7838,6 +8371,7 @@ function go(id, o = {}) {
   Object.values(minis).forEach(m => m.scene && m.scene.destroy && m.scene.destroy());
   for (const k in minis) delete minis[k];
   clearAir();
+  if (PG && id !== 'bench') playHide();
   S.screen = id; saveUI();
   renderRail();
   cur = { scene: null };
@@ -7850,8 +8384,8 @@ function go(id, o = {}) {
 function isLab() { return ['bench', 'cosmos'].includes(S.screen); }
 function labShell(id, o) {
   const sc = SCREEN_BY[id];
-  return `<section class="lab lab-${id}">
-    <header class="lab-head"><h1>${o.title || sc.title}</h1><p class="goal" id="goal">${o.goal || sc.goal}</p></header>
+  return `<section class="lab lab-${id}${o.cls ? ' ' + o.cls : ''}">
+    <header class="lab-head"><h1>${o.title || sc.title}</h1><p class="goal" id="goal">${o.goal || sc.goal}</p>${o.head || ''}</header>
     <div class="lab-grid">
       <div class="bench">
         <div class="bench-head"><div class="bh-tools" id="bhTools">${o.tools || ''}</div>
@@ -7868,8 +8402,10 @@ function seg(id, items, val, label) {
 function syncSeg(id, val) { $$(`#${id} button`).forEach(b => b.setAttribute('aria-pressed', String(b.dataset.v === String(val)))); }
 
 /* ═════════════ ① 풍선 실험 ═════════════ */
+const viewSegHTML = () => can3d ? `<div class="seg view-seg" id="viewSeg" role="group" aria-label="보기 방식">${[['flat', 'view2d', '평면 그림', '옆에서 본 평면 그림으로 보기'], ['3d', 'view3d', '3D', '3D 풍선을 돌려 보기']].map(([v, ic, t, tip]) => `<button data-v="${v}" aria-pressed="${benchView === v}" aria-label="${tip}" title="${tip}">${icon(ic)}<span>${t}</span></button>`).join('')}</div>` : '';
 function buildBench() {
-  const viewSeg = can3d ? `<div class="seg view-seg" id="viewSeg" role="group" aria-label="보기 방식">${[['flat', 'view2d', '평면 그림', '옆에서 본 평면 그림으로 보기'], ['3d', 'view3d', '3D', '3D 풍선을 돌려 보기']].map(([v, ic, t, tip]) => `<button data-v="${v}" aria-pressed="${benchView === v}" aria-label="${tip}" title="${tip}">${icon(ic)}<span>${t}</span></button>`).join('')}</div><span class="bh-sep" aria-hidden="true"></span>` : '';
+  if (PG) return buildPlay();                                              // ‘예상하고 부풀리기’를 하는 중이면 그 화면으로(predict.js)
+  const viewSeg = can3d ? viewSegHTML() + '<span class="bh-sep" aria-hidden="true"></span>' : '';
   const modeSeg = `<div class="seg" id="modeSeg" role="group" aria-label="재는 방법">${[['tape', 'tape', '줄자 한 개'], ['all', 'spoke', '한 붙임딱지에서 모두']].map(([v, ic, t]) => `<button data-v="${v}" aria-pressed="${B.mode === v}" aria-label="${t}" title="${t}">${icon(ic)}<span>${t}</span></button>`).join('')}</div>`;
   const tools = `${viewSeg}${modeSeg}
     <span class="bh-sep" aria-hidden="true"></span><button class="mini-tog" id="gridTog" aria-pressed="${B.grid}" title="풍선에 그린 마커 격자 보기">${icon('grid')}<span>마커 격자</span></button><button class="mini-tog" id="ghostTog" aria-pressed="${B.ghost}" title="처음 크기(기록 중 가장 작은 지름)의 풍선과 붙임딱지 자리를 점선으로 겹쳐 보기">${icon('ghost')}<span>처음 크기</span></button>`;
@@ -7897,7 +8433,7 @@ function buildBench() {
       <p class="found" id="found"></p>
     </section>`;
   const foot = `<button class="btn ghost small" id="resetBench">${icon('reset')}처음 조건으로</button><button class="btn ghost small" id="clearRec">${icon('trash')}기록 모두 지우기</button>`;
-  $('#main').innerHTML = labShell('bench', { tools, panel, foot });
+  $('#main').innerHTML = labShell('bench', { tools, panel, foot, head: `<button class="btn small play-btn" id="playStart" title="세 문제를 예상하고 풍선을 부풀려 확인하기">${icon('play')}예상하고 부풀리기</button>` });
   B.ghostD = ghostD();
   $('#stage').innerHTML = '<div class="stage-flat" id="stageFlat"></div>';
   const sc = cur.scene = new BalloonScene($('#stageFlat'), { state: B, prefix: 'bn', onChange: why => onBench(why), onRender: () => { if (b3 && b3.on) b3.sync(); } });
@@ -7912,7 +8448,7 @@ function applyBenchView() {
   const st = $('#stage'), sc = cur.scene; if (!st || !sc || S.screen !== 'bench') return;
   let on3 = benchView === '3d' && can3d;
   if (on3) {
-    try { if (!b3) b3 = new Balloon3D(B); sc.paused = true; st.classList.add('is-3d'); b3.attach(st, sc); }
+    try { if (!b3) b3 = new Balloon3D(B); b3.s = B; sc.paused = true; st.classList.add('is-3d'); b3.attach(st, sc); }
     catch (e) { console.warn('3D 보기를 열지 못해 평면 그림으로 보여 줍니다.', e); can3d = false; on3 = false; benchView = 'flat'; if (b3) { try { b3.dispose(); } catch (e2) { } b3 = null; } const vs = $('#viewSeg'); if (vs) { const sep = vs.nextElementSibling; if (sep && sep.classList.contains('bh-sep')) sep.remove(); vs.remove(); } }
   }
   if (!on3) { if (b3 && b3.on) b3.detach(); st.classList.remove('is-3d'); sc.paused = false; sc.fitText(); sc.render(); }
@@ -7927,6 +8463,7 @@ function setBenchView(v, save = true) {
   announce(benchView === '3d' ? '3D 보기로 바꿨어요. 끌어서 풍선을 돌려 볼 수 있어요.' : '평면 그림으로 바꿨어요.');
 }
 function onBench(why) {
+  if (PG) return playOn(why);
   if (why === 'max') toast('풍선이 터지지 않도록 지름 28 cm까지만 불어요.');
   if (why === 'size-anim' || why === 'pump') { syncBench(true); return; }
   syncBench();
@@ -7959,12 +8496,18 @@ function syncBench(light) {
 function setStatusBench() {
   let t;
   const D = B.D;
-  if (!B.pumped && !recs.length) t = '펌프 손잡이를 오른쪽으로 밀거나 ‘공기 넣기’를 눌러 풍선을 불어 보세요. 먼저 지금 크기에서 거리를 기록해도 좋아요.';
+  if (!B.pumped && !recs.length) t = (b3 && b3.on && !b3._wide ? '‘공기 넣기’를 눌러 풍선을 불어 보세요. 펌프 손잡이는 ‘실험대 전체’를 누르면 보여요.' : '펌프 손잡이를 오른쪽으로 밀거나 ‘공기 넣기’를 눌러 풍선을 불어 보세요.') + ' 먼저 지금 크기에서 거리를 기록해도 좋아요.';
   else if (D >= D_MAX) t = `풍선이 터지지 않도록 <b>지름 ${cm1(D_MAX)} cm</b>까지만 불어요. 이 크기에서 거리를 기록해 보세요.`;
   else if (B.mode === 'tape' && B.pend) t = `붙임딱지 ${nb(B.pend)}${jn(B.pend, '을/를')} 골랐어요 — 줄자 끝이 될 붙임딱지를 누르세요.`;
   else if (B.mode === 'tape') t = `지름 <b class="num">${cm1(D)} cm</b> 풍선 · 줄자로 잰 ${pairH(...B.pair)} 사이 <b class="num">${cm1(tapeRead(D, ...B.pair))} cm</b> <span class="sub">— 기록한 뒤 풍선을 더 불어 같은 쌍을 다시 재 보세요.</span>`;
   else t = `지름 <b class="num">${cm1(D)} cm</b> 풍선 · 기준 ${nb(B.ref)}에서 다른 붙임딱지까지 표면을 따라 잰 거리 <span class="sub">— 풍선을 불면 모두 멀어지는지 보세요.</span>`;
   setHTML('#status', t);
+}
+/* 발견 다음에 해 볼 것: 지금 재는 방법과, 기준에서 다섯 거리를 두 크기에서 모두 잰 붙임딱지 수에 맞춘다 */
+function foundNext(M) {
+  if (B.mode !== 'all') return '이번엔 ‘한 붙임딱지에서 모두’로 기준을 바꿔 볼까요?';
+  const full = STICKERS.filter(t => STICKERS.every(o => o.n === t.n || M.change(recKey(t.n, o.n)))).length;
+  return full >= 2 ? '기준을 바꾸어도 모두 멀어졌어요. ‘우주 팽창’ 화면에서 은하도 그런지 알아볼까요?' : '이번엔 기준을 다른 붙임딱지로 바꿔서도 재어 볼까요?';
 }
 /* 기록: 같은 풍선 크기(1 mm)는 한 열 */
 function recKey(a, b) { return `${Math.min(a, b)}-${Math.max(a, b)}`; }
@@ -8021,7 +8564,7 @@ function renderRecs() {
   let f = '';
   if (ch.length >= 2) {
     const most = ch.slice().sort((p, q) => q.c.dv - p.c.dv)[0], [a, b] = most.k.split('-').map(Number);
-    f = `${icon('bulb')}<span><b>모든 거리가 늘었어요.</b> 처음에 멀리 떨어져 있던 붙임딱지일수록 더 많이 멀어졌어요(처음 ${cm1(most.c.v0)} cm로 가장 멀었던 ${pairH(a, b)}${jn(b, '이/가')} <b>+${cm1(most.c.dv)} cm</b>). <span class="sub">이번엔 ‘한 붙임딱지에서 모두’로 기준을 바꿔 볼까요?</span></span>`;
+    f = `${icon('bulb')}<span><b>모든 거리가 늘었어요.</b> 처음에 멀리 떨어져 있던 붙임딱지일수록 더 많이 멀어졌어요(처음 ${cm1(most.c.v0)} cm로 가장 멀었던 ${pairH(a, b)}${jn(b, '이/가')} <b>+${cm1(most.c.dv)} cm</b>). <span class="sub">${foundNext(M)}</span></span>`;
     if (!foundOnce) { foundOnce = true; requestAnimationFrame(() => { const e = $('#found'); if (e) { e.classList.remove('pop'); void e.offsetWidth; e.classList.add('pop'); } }); }
   } else if (ch.length === 1) {
     const [a, b] = ch[0].k.split('-').map(Number), c = ch[0].c;
@@ -8064,7 +8607,7 @@ function buildCosmos() {
   const panel = `<ol class="steps" id="steps">${STEPS.map((x0, i) => { const x = stepView(i); return `<li class="step${i === CZ.step ? ' cur' : ''}${i < CZ.step ? ' done' : ''}">
       <button class="step-h" data-step="${i}" ${i === CZ.step ? 'aria-current="step"' : ''}><span class="sn">${i < CZ.step ? icon('check') : i + 1}</span><span class="st">${x.t}</span></button>
       ${i === CZ.step ? `<div class="step-b">${x.body.map(b => `<p>${b}</p>`).join('')}${x.ask ? `<p class="ask">${x.ask}</p>` : ''}${i === 4 ? `<div class="chips" id="histChips">${HIST_CHIPS.map(([t, l]) => `<button class="chip" data-t="${t}" aria-pressed="${CZ.t === t}">${l}</button>`).join('')}</div>` : ''}<p class="keypt">${icon('check')}<span>${x.key}</span></p></div>` : ''}</li>`; }).join('')}</ol>`;
-  const foot = `<button class="btn ghost small" id="stPrev" ${CZ.step === 0 ? 'disabled' : ''}>${icon('chevL')}이전 단계</button><span class="grow"></span>${CZ.step < STEPS.length - 1 ? `<button class="btn primary" id="stNext">다음 단계 ${icon('chev')}</button>` : `<button class="btn primary" data-go="quiz">객관식 문제 풀기 ${icon('chev')}</button>`}`;
+  const foot = `<button class="btn ghost small" id="stPrev" ${CZ.step === 0 ? 'disabled' : ''}>${icon('chevL')}이전 단계</button><span class="grow"></span>${CZ.step < STEPS.length - 1 ? `<button class="btn primary" id="stNext">다음 단계 ${icon('chev')}</button>` : `<button class="btn primary" data-go="quiz">확인 문제 풀기 ${icon('chev')}</button>`}`;
   $('#main').innerHTML = labShell('cosmos', { tools: cosmosTools(CZ.step), panel, foot, goal: `${CZ.step + 1}/${STEPS.length} · ${st.goal}`, panelLabel: '우주 팽창 단계' });
   const state = cosmosState(CZ.step);
   cur.scene = new CosmosScene($('#stage'), { state, prefix: 'cs', onChange: (why, id) => onCosmos(why, id) }).build();
@@ -8097,7 +8640,7 @@ function syncCosmos() {
     const r = $('#bkRng'); if (r && document.activeElement !== r) r.value = s.k;
   } else {
     const a = scaleAt(s.t);
-    t = s.t <= .01 ? '약 138억 년 전, 온도와 밀도가 매우 높은 한 점에서 <b>대폭발</b>이 일어났어요.' : s.t < GX_FORM[0] ? `${agoText(s.t)} — 우주는 아주 작고 뜨거웠고, 은하는 아직 없었어요.` : `${agoText(s.t)} · 은하 사이의 거리: 현재의 약 <b class="num">${pct(a)} %</b> <span class="sub">— 과거일수록 은하들이 더 가까이 모여 있었어요.</span>`;
+    t = s.t <= .01 ? '약 138억 년 전, 온도와 밀도가 매우 높은 한 점에서 <b>대폭발</b>이 일어났어요.' : s.t < GX_FORM[0] ? `${agoText(s.t)} — 우주는 지금보다 훨씬 작고 온도가 높았어요. 은하는 아직 없었어요.` : `${agoText(s.t)} · 은하 사이의 거리: 현재의 약 <b class="num">${pct(a)} %</b> <span class="sub">— 과거일수록 은하들이 더 가까이 모여 있었어요.</span>`;
     setText('#tOut', agoText(s.t));
     $$('#histChips .chip').forEach(c => c.setAttribute('aria-pressed', String(+c.dataset.t === Math.round(s.t))));
   }
@@ -8109,7 +8652,7 @@ function cosmosStatusLines() {
   return { cond: `${CZ.step + 1}단계 · ${st.t}${s.mode === 'bread' ? ' · 건포도 빵 모형' : ''}`, state: plain($('#status').innerHTML) };
 }
 
-/* ═════════════ ③ 객관식 문제 ═════════════ */
+/* ═════════════ ③ 확인 문제 ═════════════ */
 function newMcq(shuffle) {
   const perm = {};
   MCQ.forEach(q => { const p = [0, 1, 2, 3, 4]; if (shuffle) for (let i = 4; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [p[i], p[j]] = [p[j], p[i]]; } perm[q.id] = p; });
@@ -8119,7 +8662,7 @@ if (!mcq || !mcq.order || mcq.order.some(id => !MCQ.find(q => q.id === id))) mcq
 function buildQuiz() {
   const total = mcq.order.length, right = mcq.order.filter(id => mcq.ans[id] != null && mcq.ans[id] === MCQ.find(q => q.id === id).a).length;
   const dots = mcq.order.map((id, i) => { const q = MCQ.find(x => x.id === id), a = mcq.ans[id]; const st = a == null ? '' : a === q.a ? 'ok' : 'bad'; return `<button class="qdot ${st}${i === mcq.cur && !mcq.done ? ' cur' : ''}" data-jump="${i}" aria-label="${i + 1}번 문제${st === 'ok' ? ' · 맞음' : st === 'bad' ? ' · 틀림' : ''}">${i + 1}</button>`; }).join('');
-  const head = `<header class="qz-head"><div><h1>객관식 문제</h1><p>풍선 실험과 우주 팽창을 ${total}문제로 확인해요. 숫자 키 <kbd>1</kbd>~<kbd>5</kbd>로도 고를 수 있어요.</p></div>
+  const head = `<header class="qz-head"><div><h1>확인 문제</h1><p>풍선 실험과 우주 팽창을 ${total}문제로 확인해요. 숫자 키 <kbd>1</kbd>~<kbd>5</kbd>로도 고를 수 있어요.</p></div>
     <div class="qz-score"><span>맞힌 문제</span><b class="num">${right}</b><span class="num">/ ${total}</span></div></header><nav class="qdots" aria-label="문제 번호">${dots}</nav>`;
   let body;
   if (mcq.done) {
@@ -8305,20 +8848,22 @@ function theoryLink(c) {
 function openTheory(focusId) {
   const d = $('#drawer');
   drawerReturn = document.activeElement;
+  if (PG && S.screen === 'bench') playSpots(null);                         // 원리 카드의 풍선은 늘 원래 붙임딱지 자리로 그린다
   $('#drawerBody').innerHTML = THEORY.map(c => `<article class="card" id="tc-${c.id}"><p class="k">${c.k}</p><h3>${c.title}</h3><div class="fig">${theoryFig(c.fig)}</div>
     <p class="def">${c.def}</p><ul>${c.body.map(b => `<li>${nbText(b)}</li>`).join('')}</ul>${c.more ? `<aside class="more"><p class="more-h">더 알아보기 · ${c.more.h}</p><p>${nbText(c.more.t)}</p></aside>` : ''}<p class="link-line">${icon('flask')}<span>${nbText(theoryLink(c))}</span></p>
     <button class="btn small" data-go="${c.link[0]}" ${c.link[1] != null ? `data-step="${c.link[1]}"` : ''}>관련 화면으로 가기 ${icon('chev')}</button></article>`).join('');
+  if (PG && S.screen === 'bench') playSpots(PG.q.spots);
   if (!d.open) d.showModal();
   if (focusId) { const t = $('#tc-' + focusId); if (t) t.scrollIntoView({ block: 'start' }); }
 }
 function openHelp() {
   openModal('도움말', `<div class="help-doc">${picSvg('e3', '과학실 탁자 위에 노란 붙임딱지 세 개를 붙인 파란 풍선, 손 펌프, 줄자가 놓여 있어요', { ar: 3.2, fy: .42, cls: 'help-art' })}
     <h3>이렇게 해 보세요</h3>
-    <ol><li><b>풍선 실험</b> — 펌프 손잡이를 끌어 오른쪽으로 밀거나 <b>공기 넣기</b>(누르고 있으면 계속)를 눌러 풍선을 불어요. 줄자로 두 붙임딱지 사이를 재고 <b>기록하기</b>. 조금 분 풍선과 많이 분 풍선에서 같은 쌍을 재어 기록표의 ‘늘어난 길이’를 비교해요. <b>한 붙임딱지에서 모두</b>로 바꾸면 기준에서 모든 붙임딱지까지 한꺼번에 재요. <b>처음 크기</b>를 켜면 기록 중 가장 작은 지름(기록이 없으면 12 cm)일 때의 풍선과 붙임딱지 자리가 점선으로 겹쳐 보여요.${can3d ? ' <b>3D</b> 보기에서는 풍선을 끌어 돌려 보고, 붙임딱지를 눌러 잴 쌍이나 기준을 고를 수 있어요.' : ''}</li>
+    <ol><li><b>풍선 실험</b> — 펌프 손잡이를 끌어 오른쪽으로 밀거나 <b>공기 넣기</b>(누르고 있으면 계속)를 눌러 풍선을 불어요. 줄자로 두 붙임딱지 사이를 재고 <b>기록하기</b>. 조금 분 풍선과 많이 분 풍선에서 같은 쌍을 재어 기록표의 ‘늘어난 길이’를 비교해요. <b>한 붙임딱지에서 모두</b>로 바꾸면 기준에서 모든 붙임딱지까지 한꺼번에 재요. 화면 위쪽 <b>예상하고 부풀리기</b>를 누르면 세 문제를 예상하고 풍선을 부풀려 확인할 수 있어요. <b>처음 크기</b>를 켜면 기록 중 가장 작은 지름(기록이 없으면 12 cm)일 때의 풍선과 붙임딱지 자리가 점선으로 겹쳐 보여요.${can3d ? ' <b>3D</b> 보기에서는 풍선을 끌어 돌려 보고, 붙임딱지를 눌러 잴 쌍이나 기준을 고를 수 있어요.' : ''}</li>
       <li><b>우주 팽창</b> — 다섯 단계(외부 은하 → 멀어지는 외부 은하 → 중심이 없는 팽창 → 풍선 모형과 우주 → 팽창하는 우주의 과거)를 차례로 조작하며 읽어요. 4단계에서 <b>건포도 빵</b>을 누르면 건포도 빵 모형도 볼 수 있어요.</li>
-      <li><b>객관식 문제</b> ${MCQ.length}문제와 <b>탐구 질문</b> ${INQ.length}문항으로 정리하고, <b>학습 리포트</b>를 인쇄(PDF로 저장)해 제출해요.</li></ol>
+      <li><b>확인 문제</b> ${MCQ.length}문제와 <b>탐구 질문</b> ${INQ.length}문항으로 정리하고, <b>학습 리포트</b>를 인쇄(PDF로 저장)해 제출해요.</li></ol>
     <h3>단축키</h3>
-    <p class="keys"><kbd>F</kbd> 전체화면 · <kbd>D</kbd> 다크/라이트 · <kbd>H</kbd> 도움말 · <kbd>R</kbd> 학습 리포트 · <kbd>C</kbd> 결과 저장(실험·우주 팽창 화면) · <kbd>Esc</kbd> 창 닫기·전체화면 나가기<br>펌프 손잡이에 포커스를 두고 <kbd>Enter</kbd>(펌프질 한 번) · <kbd>→</kbd>(조금 밀기) · <kbd>←</kbd>(당기기) · 붙임딱지에 포커스를 두고 <kbd>Enter</kbd>(고르기) · 객관식 <kbd>1</kbd>~<kbd>5</kbd>${can3d ? '<br>3D 무대에 포커스를 두고 <kbd>←</kbd> <kbd>→</kbd> <kbd>↑</kbd> <kbd>↓</kbd>(돌리기) · <kbd>+</kbd> <kbd>−</kbd>(확대·축소) · <kbd>Home</kbd>(처음 시점)' : ''}</p>
+    <p class="keys"><kbd>F</kbd> 전체화면 · <kbd>D</kbd> 다크/라이트 · <kbd>H</kbd> 도움말 · <kbd>R</kbd> 학습 리포트 · <kbd>C</kbd> 결과 저장(실험·우주 팽창 화면) · <kbd>Esc</kbd> 창 닫기·전체화면 나가기<br>펌프 손잡이에 포커스를 두고 <kbd>Enter</kbd>(펌프질 한 번) · <kbd>→</kbd>(조금 밀기) · <kbd>←</kbd>(당기기) · 붙임딱지에 포커스를 두고 <kbd>Enter</kbd>(고르기) · 확인 문제 <kbd>1</kbd>~<kbd>5</kbd>${can3d ? '<br>3D 무대에 포커스를 두고 <kbd>←</kbd> <kbd>→</kbd> <kbd>↑</kbd> <kbd>↓</kbd>(돌리기) · <kbd>+</kbd> <kbd>−</kbd>(확대·축소) · <kbd>Home</kbd>(처음 시점)' : ''}</p>
     <h3>결과 저장</h3>
     <p>화면 오른쪽 위 <b>결과 저장</b>(또는 <kbd>C</kbd>)을 누르면 지금 장면과 조건·값이 담긴 PNG 한 장이 기기의 다운로드 폴더에 저장돼요(iPad는 저장 확인 창).</p>
     <h3>학습 리포트</h3>
@@ -8330,20 +8875,20 @@ function openHelp() {
       <li>마커 격자는 풍선에 펜으로 그린 선이라고 가정했어요. 고무와 함께 늘어나므로 우주 공간을 나타내는 데 써요.</li>
       <li>은하 그림의 크기와 거리는 실제 비율과 달라요. 안드로메다은하처럼 아주 가까운 은하는 우주 팽창을 따르지 않아 예외로 그렸어요.</li>
       <li>‘팽창하는 우주의 과거’의 크기 변화는 현재 과학자들이 쓰는 우주 모형 값으로 그렸어요. 원은 우주 전체가 아니라 우주의 한 부분을 나타내요.</li>
-      <li>성취기준 해설에 따라 적색 편이·허블 법칙·가속 팽창 같은 심화 내용은 다루지 않아요.</li></ul>
+      <li>중학교 교육과정에 맞춰, 은하가 멀어지는 빠르기를 재는 방법이나 식 같은 심화 내용은 다루지 않아요.</li></ul>
     <h3>출처와 제작</h3>
     <p>2022 개정 중학교 과학 ‘별과 우주’ 단원 여러 교과서의 탐구(풍선 모형으로 알아보는 우주 팽창, 풍선으로 우주 팽창 알아보기, 풍선 팽창으로 우주 팽창 설명하기)를 참고해 새로 구성했어요. 성취기준 [9과15-03] 모형을 이용하여 우주가 팽창하고 있음을 설명할 수 있다.</p>
     <h3>기록 지우기</h3>
-    <p>기록표·객관식·탐구 질문 답안·학번과 이름은 이 탭에만 저장되고, 탭을 닫으면 지워져요.</p>
+    <p>기록표·확인 문제·탐구 질문 답안·학번과 이름은 이 탭에만 저장되고, 탭을 닫으면 지워져요.</p>
     <button class="btn" id="wipeBtn">${icon('trash')}이 탭의 모든 기록 지우기</button>
     <div class="brandblock">🧪 송쌤과학 (Song Ssaem Science)<br>ⓒ 2026 송세호 | 아주중학교<br>📺 YouTube: <a href="${CHANNELS.yt}" target="_blank" rel="noopener noreferrer">@songsamscience</a> 📷 Instagram: <a href="${CHANNELS.ig}" target="_blank" rel="noopener noreferrer">@songsamscience</a><br>⚠ 무단 복제·상업적 이용 금지</div>
     <p class="ver-line">v${APP_VERSION} · ${APP_DATE}</p></div>`, {
     onOpen: () => {
-      $('#wipeBtn').onclick = () => openModal('모든 기록을 지울까요?', `<p>이 탭에 남은 다음 기록이 모두 지워져요.</p><ul class="wipe-list"><li>풍선 실험 기록표와 풍선 상태</li><li>우주 팽창 화면의 단계와 설정</li><li>객관식 답과 탐구 질문 답안(처음 답안 잠금·다시 쓴 답안 포함)</li><li>학습 리포트에 쓴 학번·이름</li></ul><p class="muted">테마 설정은 남아요.</p>
+      $('#wipeBtn').onclick = () => openModal('모든 기록을 지울까요?', `<p>이 탭에 남은 다음 기록이 모두 지워져요.</p><ul class="wipe-list"><li>풍선 실험 기록표와 풍선 상태</li><li>우주 팽창 화면의 단계와 설정</li><li>확인 문제 답과 탐구 질문 답안(처음 답안 잠금·다시 쓴 답안 포함)</li><li>학습 리포트에 쓴 학번·이름</li></ul><p class="muted">테마 설정은 남아요.</p>
         <div class="dialog-actions"><button class="btn" data-close>그대로 두기</button><button class="btn primary" id="wipeYes">모두 지우기</button></div>`, {
         narrow: true, onOpen: () => {
           $('#wipeYes').onclick = () => {
-            LEARN_KEYS.forEach(k => store.del(k));
+            playStop(); LEARN_KEYS.forEach(k => store.del(k));
             recs = []; answers = {}; revisions = {}; locks = {}; hints = {}; foundOnce = false; student = { sid: '', name: '' };
             Object.assign(B, BENCH0()); Object.assign(CZ, COSMOS0());
             mcq = null; mcq = newMcq(false);
@@ -8401,11 +8946,12 @@ async function capture() {
   const slow = setTimeout(() => toast('결과 이미지를 만드는 중이에요…'), 700);
   try {
     const css = getComputedStyle(document.documentElement), tok = n => css.getPropertyValue(n).trim();
-    const sc = SCREEN_BY[S.screen];
+    const play = PG && S.screen === 'bench', sc = play ? { title: '예상하고 부풀리기' } : SCREEN_BY[S.screen];
     const use3 = S.screen === 'bench' && b3 && b3.on;
     const svg = cur.scene && cur.scene.svg; if (!svg && !use3) throw new Error('noscene');
     let lines;
-    if (S.screen === 'bench') {
+    if (play) lines = playLines();
+    else if (S.screen === 'bench') {
       lines = cur.scene.statusLines();
       const M = recModel();
       if (recs.length) lines.state += ' · 기록: ' + M.rows.map(k => { const [a, b] = k.split('-').map(Number); return `${pairName(a, b)} ` + M.sizes.filter(D => M.val(k, D) != null).map(D => `${cm1(M.val(k, D))}(지름 ${cm1(D)})`).join('→'); }).join(', ') + ' cm';
@@ -8497,7 +9043,7 @@ function openReport() {
     <p class="rp-name">${student.sid ? `학번 <b>${escapeHtml(student.sid)}</b> · 이름 <b>${escapeHtml(student.name)}</b> <button class="linkbtn" id="rpChange">${icon('pen')}고치기</button>` : '인쇄할 때 학번과 이름을 한 번 물어봐요.'}</p>
     <fieldset class="rp-opts"><legend>학습 리포트에 넣을 내용</legend>
       <label class="check"><input type="checkbox" id="opRec" ${nr ? 'checked' : 'disabled'}><span>풍선 실험 기록표 ${nr ? `(기록 ${nr}개)` : '(아직 기록이 없어요)'}</span></label>
-      <label class="check"><input type="checkbox" id="opMcq" ${nm ? 'checked' : 'disabled'}><span>객관식 결과 ${nm ? `(${nm}문제 풂)` : '(아직 풀지 않았어요)'}</span></label>
+      <label class="check"><input type="checkbox" id="opMcq" ${nm ? 'checked' : 'disabled'}><span>확인 문제 결과 ${nm ? `(${nm}문제 풂)` : '(아직 풀지 않았어요)'}</span></label>
       <label class="check"><input type="checkbox" id="opAns" ${na ? 'checked' : 'disabled'}><span>탐구 질문 답안 ${na ? `(${na} / ${INQ.length}문항)` : '(아직 쓴 답안이 없어요)'}</span></label>
       <label class="check"><input type="checkbox" id="opModel"><span>모범 답안 함께 인쇄</span></label></fieldset>
     <p class="rp-file">인쇄 창에서 ‘PDF로 저장’을 고르면 파일 이름이 <code>${LAB_FILE}_학번_이름_${todayStr()}.pdf</code>로 정해져요.</p>
@@ -8530,7 +9076,7 @@ function reportHtml(o) {
   if (o.mcq && mcq) {
     const ids = mcq.order, done = ids.filter(id => mcq.ans[id] != null), right = done.filter(id => mcq.ans[id] === MCQ.find(q => q.id === id).a);
     const wrong = ids.map((id, i) => ({ id, i })).filter(({ id }) => mcq.ans[id] != null && mcq.ans[id] !== MCQ.find(q => q.id === id).a);
-    sec('객관식 문제', `<p>${ids.length}문제 중 ${done.length}문제를 풀어 <b>${right.length}문제</b>를 맞혔어요.${wrong.length ? ` 다시 볼 문제: ${wrong.map(({ id, i }) => `${i + 1}번(${MCQ.find(q => q.id === id).tag})`).join(', ')}` : ''}</p>`);
+    sec('확인 문제', `<p>${ids.length}문제 중 ${done.length}문제를 풀어 <b>${right.length}문제</b>를 맞혔어요.${wrong.length ? ` 다시 볼 문제: ${wrong.map(({ id, i }) => `${i + 1}번(${MCQ.find(q => q.id === id).tag})`).join(', ')}` : ''}</p>`);
   }
   if (o.ans) {
     let body = '';
@@ -8559,6 +9105,7 @@ window.addEventListener('afterprint', () => { if (printRestore) printRestore(); 
 /* ═════════════ 시연·녹화: 주소 해시 · LabDemo ═════════════
    #bench?d=12&mode=tape|all&pair=1-3&ref=4&grid=0|1&ghost=0|1&coach=0&reset=1&view=3d|flat (d = 풍선 지름 cm, reset=1이면 이 탭의 풍선 실험 기록을 지우고 처음 상태로,
    view = 보기 방식 — 이 기기에 기억한 보기는 바꾸지 않는다)
+   #predict?view=3d|flat (예상하고 부풀리기 — 풍선 실험 화면 안의 놀이)
    #cosmos?step=1~5&ref=mw|A|B|C&t=0~138&k=1~2&model=balloon|bread&bk=1~1.6 · #quiz?n=1~12 · #inq?q=q1~q3
    공통: &clean=1(채널 줄·알림·저장 단추 숨김) &theme=light|dark(이 기기 설정은 바꾸지 않음) · #demo/<시나리오>(준비한 뒤 바로 재생) */
 function parseHash(h) {
@@ -8571,7 +9118,7 @@ function parseHash(h) {
   return { scr: (scr || '').toLowerCase(), arg: arg || '', q };
 }
 function syncHash() {
-  const h = '#' + S.screen + (S.screen === 'cosmos' ? `?step=${CZ.step + 1}` : '');
+  const h = '#' + (PG && S.screen === 'bench' ? 'predict' : S.screen) + (S.screen === 'cosmos' ? `?step=${CZ.step + 1}` : '');
   if (location.hash !== h) try { history.replaceState(null, '', h); } catch (e) { }
 }
 function applyHash(h) {
@@ -8581,8 +9128,15 @@ function applyHash(h) {
   if ('clean' in q) LabDemo.clean(q.clean !== '0');
   if (p.scr === 'demo') { if (!LabDemo.get(p.arg)) return false; LabDemo.play(p.arg); return true; }
   const scr = p.scr;
+  if (scr === 'predict') {                                                 // ‘예상하고 부풀리기’ 바로 열기(하던 중이면 이어서)
+    if (q.view === '3d' || q.view === 'flat') benchView = q.view === '3d' && can3d ? '3d' : 'flat';
+    if ($('#modal').open) closeModal(); if ($('#drawer').open) $('#drawer').close();
+    if (!PG) playStart(); else if (S.screen !== 'bench') go('bench');
+    return true;
+  }
   if (!SCREEN_BY[scr]) return false;
   if (scr === 'bench') {
+    playStop();                                                            // 주소로 풍선 실험을 열면 놀이를 끝내고 원래 실험 상태에서 시작한다
     if (q.reset === '1') { recs = []; store.set('recs', recs); foundOnce = false; freshKey = null; Object.assign(B, BENCH0()); }
     const d = num(q.d); if (d != null) B.D = clamp(Math.round(d * 10), D_MIN, D_MAX);
     if (q.mode === 'tape' || q.mode === 'all') B.mode = q.mode;
@@ -8766,9 +9320,11 @@ function bind() {
     if (id === 'saveBtn') return capture();
     // 풍선 실험
     if (S.screen === 'bench' && cur.scene) {
+      if (id === 'playStart') return playStart();
+      if (PG && playClick(t, id, e)) return;
       if (t.closest('#viewSeg')) { setBenchView(t.dataset.v); return; }
       if (t.dataset.size) { cur.scene.setD(+t.dataset.size, true); B.pumped = true; return; }
-      if (t.closest('#modeSeg')) { B.mode = t.dataset.v; B.pend = null; cur.scene.render(); syncBench(); saveBench(); return; }
+      if (t.closest('#modeSeg')) { B.mode = t.dataset.v; B.pend = null; cur.scene.render(); syncBench(); renderRecs(); saveBench(); return; }
       if (id === 'gridTog') { B.grid = !B.grid; cur.scene.render(); syncBench(); saveBench(); return; }
       if (id === 'ghostTog') { B.ghost = !B.ghost; B.ghostD = ghostD(); cur.scene.render(); syncBench(); saveBench(); if (B.ghost && Math.abs(B.ghostD - B.D) <= 2) toast('풍선을 더 불면 처음 크기가 점선으로 겹쳐 보여요.'); return; }
       if (t.dataset.pair) { B.pair = t.dataset.pair.split('-').map(Number); B.pend = null; cur.scene.render(); syncBench(); saveBench(); return; }
@@ -8792,7 +9348,7 @@ function bind() {
       if (t.closest('#refSeg')) { CZ.ref = t.dataset.v; saveCosmos(); syncSeg('refSeg', CZ.ref); cur.scene.setRef(CZ.ref); return; }
       if (t.dataset.t != null && t.closest('#histChips')) { CZ.t = +t.dataset.t; saveCosmos(); cur.scene.s.t = CZ.t; cur.scene.render(); $('#tRng').value = CZ.t; syncCosmos(); return; }
     }
-    // 객관식
+    // 확인 문제
     if (t.dataset.opt != null && t.closest('.opts')) return pickOpt(+t.dataset.opt);
     if (id === 'mcqNext') return mcqGo(mcq.cur + 1);
     if (id === 'mcqPrev') return mcqGo(mcq.cur - 1);
