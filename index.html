@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="color-scheme" content="dark light">
-<meta name="version" content="3.00">
+<meta name="version" content="3.01">
 <meta name="description" content="펌프로 붙임딱지를 붙인 풍선을 불며 줄자로 거리를 재고, 풍선 모형으로 외부 은하가 멀어지는 까닭과 중심 없는 우주 팽창, 대폭발 이후 우주의 과거를 알아보는 중학교 과학 가상실험실">
 <meta property="og:title" content="송쌤과학 가상실험실 | 우주 팽창">
 <meta property="og:description" content="풍선을 불면 붙임딱지는 그대로인데 거리만 늘어난다 — 풍선 모형으로 우주가 팽창하고 있음을 설명해요">
@@ -1088,7 +1088,7 @@ body.fs{--top-h:46px}
   <nav class="rail u8-rail" id="rail" aria-label="실험 화면"></nav>
   <main id="main" tabindex="-1"></main>
 </div>
-<footer class="u8-copy"><b>송쌤과학</b><span>ⓒ 2026 송세호 | 아주중학교</span><span>무단 복제·상업적 이용 금지</span></footer>
+<footer class="u8-copy"><b>송쌤과학</b><span>ⓒ 2026 송세호</span><span>무단 복제·상업적 이용 금지</span></footer>
 <dialog id="modal" class="modal sheet" aria-labelledby="modalTitle">
   <header class="dialog-head"><h2 id="modalTitle"></h2><button class="icon-btn" data-close aria-label="닫기 (Esc)" title="닫기 (Esc)"></button></header>
   <div class="dialog-body" id="modalBody"></div>
@@ -6371,15 +6371,15 @@ void main() {
    교육과정 [9과15-03] 해설대로 적색 편이·허블 법칙·가속 팽창은 다루지 않는다(식·용어를 화면에 쓰지 않는다). */
 /* 구형 아이패드(iPadOS 15)·크롬 98 이하에는 roundRect가 없다 → 모서리가 각진 네모로 대신 그린다(없으면 3D 화면의 결과 저장이 멈춤 — vendor/stage3d.js가 쓴다) */
 if (typeof CanvasRenderingContext2D === 'function' && !CanvasRenderingContext2D.prototype.roundRect) CanvasRenderingContext2D.prototype.roundRect = function (x, y, w, h) { this.rect(x, y, w, h); };
-const APP_VERSION = '3.00';
-const APP_DATE = '2026-12-26';
+const APP_VERSION = '3.01';
+const APP_DATE = '2027-01-02';
 /* 저작권 줄 끝 ‘새로워진 점’: 새 판부터 다섯 개까지, 쓰는 사람이 알아볼 변화만 */
 const UPDATES = [
-  { v: APP_VERSION, d: APP_DATE, t: ['풍선과 은하가 훨씬 크게 보여요', '조작 단추를 풍선 바로 아래에 모았어요', '전체화면 단추와 옆 칸 접기가 생겼어요'] },
+  { v: APP_VERSION, d: APP_DATE, t: ['저작권 줄의 글을 고쳤어요.'] },
+  { v: '3.00', d: '2026-12-26', t: ['풍선과 은하가 훨씬 크게 보여요', '조작 단추를 풍선 바로 아래에 모았어요', '전체화면 단추와 옆 칸 접기가 생겼어요'] },
   { v: '2.1', d: '2026-12-25', t: ['놀이 ‘예상하고 부풀리기’가 생겼어요', '대폭발 1~2억 년 뒤를 설명한 말을 바로잡았어요'] },
   { v: '2.0.1', d: '2026-12-10', t: ['단원 메뉴를 펼쳤을 때 문제가 채점되던 것을 고쳤어요'] },
-  { v: '2.0', d: '2026-12-09', t: ['풍선을 3D로 돌려 볼 수 있어요', '단원의 다른 실험으로 바로 갈 수 있어요'] },
-  { v: '1.3', d: '2026-12-08', t: ['은하 자체는 커지지 않는 까닭을 이론에 더했어요'] },
+  { v: '2.0', d: '2026-12-09', t: ['풍선을 3D로 돌려 볼 수 있어요', '단원의 다른 실험으로 바로 갈 수 있어요'] }
 ];
 const LAB_ID = 'expansion';
 const LAB_TITLE = '우주 팽창';
@@ -9173,7 +9173,7 @@ function openHelp() {
     <h3>기록 지우기</h3>
     <p>기록표·확인 문제·탐구 질문 답안·학번과 이름은 이 탭에만 저장되고, 탭을 닫으면 지워져요.</p>
     <button class="btn" id="wipeBtn">${icon('trash')}이 탭의 모든 기록 지우기</button>
-    <div class="brandblock"><b>송쌤과학</b> (Song Ssaem Science)<br>© 2026 송세호 | 아주중학교<br>YouTube <a href="${CHANNELS.yt}" target="_blank" rel="noopener noreferrer">@songsamscience</a> · Instagram <a href="${CHANNELS.ig}" target="_blank" rel="noopener noreferrer">@songsamscience</a><br>무단 복제·상업적 이용 금지</div>
+    <div class="brandblock"><b>송쌤과학</b> (Song Ssaem Science)<br>© 2026 송세호<br>YouTube <a href="${CHANNELS.yt}" target="_blank" rel="noopener noreferrer">@songsamscience</a> · Instagram <a href="${CHANNELS.ig}" target="_blank" rel="noopener noreferrer">@songsamscience</a><br>무단 복제·상업적 이용 금지</div>
     <p class="ver-line">버전 ${APP_VERSION} · ${APP_DATE}</p></div>`, {
     onOpen: () => {
       $('#wipeBtn').onclick = () => openModal('모든 기록을 지울까요?', `<p>이 탭에 남은 다음 기록이 모두 지워져요.</p><ul class="wipe-list"><li>풍선 실험 기록표와 풍선 상태</li><li>우주 팽창 화면의 단계와 설정</li><li>확인 문제 답과 탐구 질문 답안(처음 답안 잠금·다시 쓴 답안 포함)</li><li>학습 리포트에 쓴 학번·이름</li></ul><p class="muted">테마 설정은 남아요.</p>
@@ -9352,7 +9352,7 @@ function openReport() {
     },
   });
 }
-function pvFoot() { return `<footer class="pv-foot">송쌤과학 (Song Ssaem Science) · © 2026 송세호 | 아주중학교 · YouTube @songsamscience · Instagram @songsamscience · 무단 복제·상업적 이용 금지 · v${APP_VERSION}</footer>`; }
+function pvFoot() { return `<footer class="pv-foot">송쌤과학 (Song Ssaem Science) · © 2026 송세호 · YouTube @songsamscience · Instagram @songsamscience · 무단 복제·상업적 이용 금지 · v${APP_VERSION}</footer>`; }
 /* 리포트 글은 원문(①–③ 같은 원문자)을 그대로 쓴다 — 화면용 번호 배지(nbText)는 거치지 않는다 */
 function reportHtml(o) {
   let h = `<div class="pv"><header class="pv-head"><p class="pv-kick">송쌤과학 가상실험실 · 학습 리포트</p><h1>${LAB_TITLE}</h1>
